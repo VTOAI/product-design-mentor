@@ -4,7 +4,18 @@
 
 **V0.2** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
 
-## 快速开始
+## 用一句话安装
+
+把这句话发给可以联网并操作本机文件的 Agent。适用于 Codex、Claude Code、Cursor、OpenClaw 和 Hermes。
+
+```text
+请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/INSTALL.md 安装 product-design-mentor 到当前 Agent 的个人技能目录，验证安装并告诉我如何调用。
+```
+
+也可以把“当前 Agent”换成“Codex 和 Claude Code”等明确目标。安装前可查看[安装指南](INSTALL.md)，当前固定安装 v0.2。
+
+<a id="manual-install"></a>
+## 手动安装
 
 下载 Release 中的便携包并解压，进入 `mentor-v0.2` 目录。使用 Git 克隆时，直接进入仓库根目录。
 

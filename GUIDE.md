@@ -13,6 +13,16 @@
 
 先在新会话测试“使用 product-design-mentor，只读分析当前项目的首个关键操作，指出一项有证据的问题和一项未验证判断，不写文件”。若发现同名入口，核对当前项目、用户目录和宿主的选择优先级。
 
+## 自然语言安装
+
+在目标机器的 Agent 对话框中发送以下指令。需要网络和本机命令执行权限。
+
+```text
+请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/INSTALL.md 安装 product-design-mentor 到当前 Agent 的个人技能目录，验证安装并告诉我如何调用。
+```
+
+如需同时安装到多个端，请在指令中列出目标。已有同名修改时保留原文件。
+
 ## 本地安装与更新
 
 在本目录用 Python 3.9+ 执行。默认预演，只列出会发生的变化。只传需要的端名。支持 CODEX_HOME、CLAUDE_CONFIG_DIR、OPENCLAW_STATE_DIR、HERMES_HOME 覆盖默认位置。使用其他配置文件或远程运行环境时，先核对预演路径。每个端都附带全部 Markdown 参考文件，仅 Codex 额外安装 agents/openai.yaml。
