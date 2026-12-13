@@ -1,0 +1,54 @@
+# Product Design Mentor
+
+一个面向已有项目的跨 Agent 产品设计 Skill。用真实任务拆解界面，解释设计选择，并把诊断、交互原型和前端实施分开授权。
+
+**V0.2** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
+
+## 快速开始
+
+下载 Release 中的便携包并解压，进入 `mentor-v0.2` 目录。使用 Git 克隆时，直接进入仓库根目录。
+
+先预览安装位置，再写入需要的 Agent。以下示例只安装 Codex 和 Claude Code。
+
+```sh
+python3 sync.py codex claude
+python3 sync.py codex claude --apply
+```
+
+可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
+
+支持原生 Skill 的宿主也可以直接使用 [product-design-mentor](product-design-mentor/SKILL.md) 整个目录。自研 Agent 可按需加载 [portable.md](portable.md)。不需要个人课程仓库或 API 密钥即可阅读技能和模板。
+
+## 在项目里试一次
+
+Codex 示例
+
+```text
+$product-design-mentor 只读评审新用户完成第一次操作的流程。
+请区分实际观察和推断，列出最影响完成率的风险与验证办法。不要写文件。
+```
+
+Claude Code 示例
+
+```text
+/product-design-mentor 用虚构数据为任务详情做两个独立 HTML 原型。
+比较信息密度与可读性，保留现有品牌，不修改业务源码。
+```
+
+## 能力与边界
+
+| 范围 | 输出 |
+| --- | --- |
+| A · 只读诊断 | 用户目标、关键路径、问题证据、优先级和验收建议 |
+| B · 独立原型 | 可对照、可复位的设计实验和验证记录 |
+| C · 前端实施 | 在明确授权范围内复用组件落地并验证 |
+
+默认从 A 开始。Skill 本身不会授予写权限、启动其他 Agent 或发布项目。浏览器不可用时会说明证据限制。八维评分缺证据时标记 N/A。
+
+## 维护
+
+共享源位于 [SKILL.md](product-design-mentor/SKILL.md) 和 [references](product-design-mentor/references)。修改后运行 `python3 pack.py` 更新单文件版，并在仓库上一级生成便携包。发布前检查包内文件。个人知识库路径应留在本机配置中。
+
+- [设计评审模板](product-design-mentor/references/DESIGN_REVIEW.md)
+- [设计决策模板](product-design-mentor/references/DESIGN_DECISION.md)
+- [跨会话交接](product-design-mentor/references/handoff.md)

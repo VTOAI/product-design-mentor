@@ -1,0 +1,10 @@
+{
+  "SKILL.md": "5ffb989073afa57224eefb58247e11c30c5e6014248e31d6ef8e337d1f4797ac",
+  "references/DESIGN_DECISION.md": "00ed045e7df5c5db3c0f17fa638f3c3438ab01d54a916a3511171a880b3d56df",
+  "references/PRODUCT_BRIEF.md": "4188df3a790548830d36d0f5dcc090c5e5bdf3d32b916f795cee62ece29b2004",
+  "references/continuity.md": "d79f9cbc7a46a49345f98f046a6e385b08b29292fa7e67be01bb5f2d06e0d218",
+  "references/DESIGN_SCORECARD.md": "b948824e64005e016b946b3d8136d2a9de5552ffee0f37e49fcefab5c8b8c5c9",
+  "references/CASE_OBSERVATION.md": "a289a459d5023033e662fedf1dd8cefc16c306e77234ff0788cc82a3e4fd6cc3",
+  "references/DESIGN_REVIEW.md": "e3526c52298f1fc1760ef541575506455efbbe396d887d23d6c5e200f3d4dba4",
+  "agents/openai.yaml": "b59def0fe37c261155f9d0c46fadd4c5b14bb7da4181a49d139191895fc8ec50"
+}

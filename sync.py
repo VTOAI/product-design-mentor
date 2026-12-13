@@ -1,0 +1,92 @@
+"""Install a shared skill into explicitly selected agent homes. Python 3.9+."""
+from pathlib import Path
+import argparse, hashlib, json, os, shutil, tempfile
+from datetime import datetime
+
+NAME = 'product-design-mentor'
+SOURCE = Path(__file__).resolve().parent / NAME
+HOME = Path.home()
+ROOTS = {'codex': Path(os.environ.get('CODEX_HOME') or HOME/'.codex'),
+         'claude': Path(os.environ.get('CLAUDE_CONFIG_DIR') or HOME/'.claude'),
+         'cursor': HOME/'.cursor',
+         'openclaw': Path(os.environ.get('OPENCLAW_STATE_DIR') or HOME/'.openclaw'),
+         'hermes': Path(os.environ.get('HERMES_HOME') or HOME/'.hermes')}
+STATE = HOME/'.local/state'/NAME
+
+def scan(folder):
+    if folder.is_symlink() or not folder.is_dir():
+        raise SystemExit(f'Invalid directory: {folder}')
+    result = {}
+    for f in sorted(folder.rglob('*')):
+        if f.is_symlink():
+            raise SystemExit(f'Refusing symlink: {f}')
+        if f.is_file():
+            result[f.relative_to(folder).as_posix()] = f.read_bytes()
+    return result
+
+def digest(data):
+    return {k:hashlib.sha256(v).hexdigest() for k,v in data.items()}
+
+def install(agent, args, base):
+    target = ROOTS[agent].expanduser()/'skills'/NAME
+    if target.is_symlink() or target.resolve()==SOURCE.resolve():
+        raise SystemExit(f'Unsafe target: {target}')
+    stamp = STATE/(agent+'.json')
+    desired = {k:v for k,v in base.items() if agent=='codex' or not k.startswith('agents/')}
+    old = scan(target) if target.exists() else {}
+    hint = 'references/local-root.txt'
+    if agent=='codex':
+        if args.kb:
+            root = args.kb.expanduser().resolve()
+            if not (root/'00-Roadmap/PROGRESS.md').is_file():
+                raise SystemExit('Invalid Product Design OS root')
+            desired[hint]=(str(root)+'\n').encode()
+        elif hint in old:
+            desired[hint]=old[hint]
+    prev = json.loads(stamp.read_text()) if stamp.exists() else {}
+    if target.exists() and old!=desired and (prev.get('files')!=digest(old) or prev.get('path')!=str(target)):
+        if not (agent=='codex' and args.migrate and not prev and digest(old)==LEGACY):
+            raise SystemExit(f'Conflict: {target} (not overwritten)')
+    print(agent, 'current' if old==desired else 'update' if old else 'new', target)
+    if not args.apply: return
+    STATE.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if old!=desired:
+        target.parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+            stage=Path(tmp)/NAME
+            for k,v in desired.items():
+                f=stage/k
+                f.parent.mkdir(parents=True,exist_ok=True)
+                f.write_bytes(v)
+            backup=None
+            if target.exists():
+                if scan(target)!=old: raise SystemExit('Target changed during sync')
+                backup=STATE/'backups'/agent/datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+                backup.parent.mkdir(parents=True,exist_ok=True)
+                shutil.move(str(target),str(backup))
+            try:
+                stage.rename(target)
+            except Exception:
+                if backup and not target.exists(): shutil.move(str(backup),str(target))
+                raise
+            if backup: print('backup',backup)
+    if scan(target)!=desired: raise SystemExit('Verification failed')
+    stamp.write_text(json.dumps(dict(path=str(target),files=digest(desired)),indent=2)+'\n')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('agents',nargs='+',choices=ROOTS)
+    parser.add_argument('--apply',action='store_true',help='write files (default: preview)')
+    parser.add_argument('--kb',type=Path,help='local Codex-only knowledge root')
+    parser.add_argument('--migrate',action='store_true',help='accept exact original Codex v0.1')
+    args=parser.parse_args()
+    LEGACY=json.loads((SOURCE.parent/'legacy.json').read_text())
+    base=scan(SOURCE)
+    if not {'SKILL.md','agents/openai.yaml','references/handoff.md','references/continuity.md'}<=base.keys() or any(not (k=='SKILL.md' or k=='agents/openai.yaml' or k.startswith('references/') and k.endswith('.md')) for k in base):
+        raise SystemExit('Incomplete or unexpected source files')
+    agents=list(dict.fromkeys(args.agents))
+    if args.apply:
+        preview=argparse.Namespace(**vars(args))
+        preview.apply=False
+        for agent in agents: install(agent,preview,base)
+    for agent in agents: install(agent,args,base)
