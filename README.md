@@ -2,7 +2,7 @@
 
 一个面向已有项目的跨 Agent 产品设计 Skill。用真实任务拆解界面，解释设计选择，并把诊断、交互原型和前端实施分开授权。
 
-**V0.2** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
+**V0.3** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
 
 ## 用一句话安装
 
@@ -12,12 +12,16 @@
 请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/INSTALL.md 安装 product-design-mentor 到当前 Agent 的个人技能目录，验证安装并告诉我如何调用。
 ```
 
-也可以把“当前 Agent”换成“Codex 和 Claude Code”等明确目标。安装前可查看[安装指南](INSTALL.md)，当前固定安装 v0.2。
+也可以把“当前 Agent”换成“Codex 和 Claude Code”等明确目标。安装前可查看[安装指南](INSTALL.md)，安装目标为最新稳定发布版。
+
+[自然语言更新与回滚](UPDATE.md) · [版本记录](CHANGELOG.md) · [路线](ROADMAP.md) · [回归场景](tests/cases.md)
+
+新增[产品拆解](product-design-mentor/references/product-analysis.md)与[经验提炼](product-design-mentor/references/retrospective.md)。可直接说“拆解次日核对任务的流程，指出何时容易误重试，最后给一条待验证的设计原则”。
 
 <a id="manual-install"></a>
 ## 手动安装
 
-下载 Release 中的便携包并解压，进入 `mentor-v0.2` 目录。使用 Git 克隆时，直接进入仓库根目录。
+下载 Release 中的便携包并解压，进入 `mentor-v<版本号>` 目录。使用 Git 克隆时，直接进入仓库根目录。
 
 先预览安装位置，再写入需要的 Agent。以下示例只安装 Codex 和 Claude Code。
 

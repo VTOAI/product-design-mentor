@@ -1,4 +1,4 @@
-# Product Design Mentor V0.2
+# Product Design Mentor V0.3
 
 只在 [product-design-mentor](product-design-mentor/SKILL.md) 维护共用内容。各端使用本地快照，改完后运行同步，避免跨工具的符号链接限制。版本号指技能版本，评分表和设计语言各自独立版本。
 
@@ -34,7 +34,7 @@ python3 sync.py codex claude cursor openclaw hermes --apply
 
 首次从匹配的 V0.1 迁移 Codex 可加 `--migrate`，仅接受 legacy.json 中匹配的旧文件。个人电脑可加 `--kb /path/to/product-design-os`，仅写入本机 Codex 副本。其他端按需指定知识库路径或设置 PRODUCT_DESIGN_OS_ROOT。路径不授予读写权限。运行时以宿主权限及用户要求为准。共享或远程宿主不要挂载私人知识库。
 
-同步前比对文件清单，发现陌生目录、本地修改或技能目录符号链接会停止。先对照差异并手工保留改动，不强制覆盖。工具状态及修改前备份位于 ~/.local/state/product-design-mentor/。如需恢复，先移开当前副本和对应端 JSON 状态文件并保留，再将该端指定备份目录复制成原技能目录。运行期异常可能只完成部分端，修复后重新预演。
+同步前比对文件清单，发现陌生目录、本地修改或技能目录符号链接会停止。先对照差异并手工保留改动，不强制覆盖。工具状态及修改前备份位于 ~/.local/state/product-design-mentor/。升级、自动备份与回滚见 [更新协议](UPDATE.md)。旧版无清单备份如需手动恢复，先移开当前副本和对应端 JSON 状态文件并保留，再将该端指定备份目录复制成原技能目录。运行期异常可能只完成部分端，修复后重新预演。
 
 ## 归档与自研接入
 

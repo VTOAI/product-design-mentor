@@ -21,10 +21,11 @@
 ## 执行与验证
 
 1. 检查 Git 和 Python 3.9+。在新建的临时目录获取下面的公开版本，不在业务仓库内写文件。以下示例以 Codex 为目标，按上表替换所有命令中的 `codex`。若用户明确指定多个端，用空格分隔。
-2. 核对检出的提交为 `7fd160ef2f3915ed88f492ca57d811b00c6fa912`。不同则停止。先检查 `sync.py` 和待安装的技能内容，再预演。
+2. 从官方最新稳定发布读取版本标签，核对检出的标签、提交与发布记录。如无法核实则停止。先检查 `sync.py` 和待安装的技能内容，再预演。
 
 ```sh
-git clone --depth 1 --branch v0.2 https://github.com/VTOAI/product-design-mentor.git source
+tag=$(python3 -c 'import json,re,urllib.request as u; t=json.load(u.urlopen("https://api.github.com/repos/VTOAI/product-design-mentor/releases/latest",timeout=20))["tag_name"]; print(t) if re.fullmatch(r"v[0-9]+[.][0-9]+([.][0-9]+)?",t) else exit(1)') || exit 1
+git clone --depth 1 --branch "$tag" https://github.com/VTOAI/product-design-mentor.git source
 cd source
 git rev-parse HEAD
 python3 sync.py codex

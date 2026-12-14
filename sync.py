@@ -4,6 +4,7 @@ import argparse, hashlib, json, os, shutil, tempfile
 from datetime import datetime
 
 NAME = 'product-design-mentor'
+LEGACY=json.loads(Path(__file__).with_name('legacy.json').read_text())
 SOURCE = Path(__file__).resolve().parent / NAME
 HOME = Path.home()
 ROOTS = {'codex': Path(os.environ.get('CODEX_HOME') or HOME/'.codex'),
@@ -34,8 +35,11 @@ def install(agent, args, base):
     stamp = STATE/(agent+'.json')
     desired = {k:v for k,v in base.items() if agent=='codex' or not k.startswith('agents/')}
     old = scan(target) if target.exists() else {}
+    if getattr(args,'installed_only',False) and not old:
+        raise SystemExit(f'Installation missing: {target}')
     hint = 'references/local-root.txt'
     if agent=='codex':
+        desired.pop(hint,None)
         if args.kb:
             root = args.kb.expanduser().resolve()
             if not (root/'00-Roadmap/PROGRESS.md').is_file():
@@ -63,6 +67,7 @@ def install(agent, args, base):
                 if scan(target)!=old: raise SystemExit('Target changed during sync')
                 backup=STATE/'backups'/agent/datetime.now().strftime('%Y%m%d-%H%M%S-%f')
                 backup.parent.mkdir(parents=True,exist_ok=True)
+                backup.with_suffix('.json').write_text(json.dumps(dict(path=str(target),files=digest(old))))
                 shutil.move(str(target),str(backup))
             try:
                 stage.rename(target)
@@ -71,7 +76,9 @@ def install(agent, args, base):
                 raise
             if backup: print('backup',backup)
     if scan(target)!=desired: raise SystemExit('Verification failed')
-    stamp.write_text(json.dumps(dict(path=str(target),files=digest(desired)),indent=2)+'\n')
+    pending=stamp.with_suffix('.tmp')
+    pending.write_text(json.dumps(dict(path=str(target),files=digest(desired)),indent=2)+'\n')
+    pending.replace(stamp)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
@@ -80,7 +87,6 @@ if __name__=='__main__':
     parser.add_argument('--kb',type=Path,help='local Codex-only knowledge root')
     parser.add_argument('--migrate',action='store_true',help='accept exact original Codex v0.1')
     args=parser.parse_args()
-    LEGACY=json.loads((SOURCE.parent/'legacy.json').read_text())
     base=scan(SOURCE)
     if not {'SKILL.md','agents/openai.yaml','references/handoff.md','references/continuity.md'}<=base.keys() or any(not (k=='SKILL.md' or k=='agents/openai.yaml' or k.startswith('references/') and k.endswith('.md')) for k in base):
         raise SystemExit('Incomplete or unexpected source files')
