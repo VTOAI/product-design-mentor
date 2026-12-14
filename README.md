@@ -2,7 +2,7 @@
 
 一个面向已有项目的跨 Agent 产品设计 Skill。用真实任务拆解界面，解释设计选择，并把诊断、交互原型和前端实施分开授权。
 
-**V0.3** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
+**V0.3.1** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
 
 ## 用一句话安装
 
@@ -30,7 +30,7 @@ python3 sync.py codex claude
 python3 sync.py codex claude --apply
 ```
 
-请使用 main 分支的工具管理 DeepSeek Harness 和 ZCode，原 v0.3 压缩包内的工具仅支持前五端。详见[安装指南](INSTALL.md)。 `sync.py` 可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`、`dsh`、`zcode`。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
+V0.3.1 发布包已内置七端安装、升级与回滚工具。`sync.py` 可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`、`dsh`、`zcode`。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
 
 支持原生 Skill 的宿主也可以直接使用 [product-design-mentor](product-design-mentor/SKILL.md) 整个目录。自研 Agent 可按需加载 [portable.md](portable.md)。不需要个人课程仓库或 API 密钥即可阅读技能和模板。
 

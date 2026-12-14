@@ -1,4 +1,4 @@
-# Product Design Mentor V0.3
+# Product Design Mentor V0.3.1
 
 只在 [product-design-mentor](product-design-mentor/SKILL.md) 维护共用内容。各端使用本地快照，改完后运行同步，避免跨工具的符号链接限制。版本号指技能版本，评分表和设计语言各自独立版本。
 
@@ -27,7 +27,7 @@
 
 ## 本地安装与更新
 
-管理新增两端请使用 main 分支的脚本，详见[安装指南](INSTALL.md)。在本目录用 Python 3.9+ 执行。默认预演，只列出会发生的变化。只传需要的端名。支持 CODEX_HOME、CLAUDE_CONFIG_DIR、OPENCLAW_STATE_DIR、HERMES_HOME、DSH_HOME 覆盖默认位置。使用其他配置文件或远程运行环境时，先核对预演路径。每个端都附带全部 Markdown 参考文件，仅 Codex 额外安装 agents/openai.yaml。
+七端均可直接使用发布包内的脚本，详见[安装指南](INSTALL.md)。在本目录用 Python 3.9+ 执行。默认预演，只列出会发生的变化。只传需要的端名。支持 CODEX_HOME、CLAUDE_CONFIG_DIR、OPENCLAW_STATE_DIR、HERMES_HOME、DSH_HOME 覆盖默认位置。使用其他配置文件或远程运行环境时，先核对预演路径。每个端都附带全部 Markdown 参考文件，仅 Codex 额外安装 agents/openai.yaml。
 
 ```sh
 python3 sync.py codex claude cursor openclaw hermes dsh zcode

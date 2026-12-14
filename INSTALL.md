@@ -32,16 +32,7 @@ cd source
 git rev-parse HEAD
 ```
 
-如果目标包含 DeepSeek Harness 或 ZCode 且最新稳定版仍为 v0.3，在上述临时克隆内执行以下命令。保留稳定版技能内容，仅从 main 取回七端工具。记录并检查工具提交和脚本差异，获取失败时停止。
-
-```sh
-git fetch --depth 1 origin refs/heads/main
-git rev-parse FETCH_HEAD
-git diff HEAD FETCH_HEAD -- sync.py update.py
-git restore --source=FETCH_HEAD --worktree -- sync.py update.py
-```
-
-检查脚本并预演。DeepSeek Harness 使用 `DSH_HOME` 或 `~/.dsh`，共享目录由 `DSH_AGENTS_HOME` 或 `~/.agents` 决定。同名共享副本保留原样，出现提示时复核宿主实际加载的路径。参见 [DeepSeek Harness 技能发现规则](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) 和 [ZCode 技能说明](https://zcode.z.ai/cn/docs/skill)。
+V0.3.1 起，七端共用发布包中的脚本。检查脚本并预演。DeepSeek Harness 使用 `DSH_HOME` 或 `~/.dsh`，共享目录由 `DSH_AGENTS_HOME` 或 `~/.agents` 决定。同名共享副本保留原样，出现提示时复核宿主实际加载的路径。参见 [DeepSeek Harness 技能发现规则](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) 和 [ZCode 技能说明](https://zcode.z.ai/cn/docs/skill)。
 
 ```sh
 python3 sync.py codex
