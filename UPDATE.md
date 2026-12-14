@@ -7,6 +7,16 @@
 - 更新所有已安装的 product-design-mentor，跳过未安装端。
 - 将当前 Agent 的 product-design-mentor 回滚到上一个有校验记录的较低版本。
 
+## DeepSeek Harness 和 ZCode
+
+原 v0.3 发布包中的脚本只识别五端。使用 main 分支的七端工具或按 [INSTALL.md](INSTALL.md) 获取脚本。以下命令默认预演，更新或回滚时仅选择所需动作和已授权的端，核对后追加 `--apply`。首次安装没有较低版本备份时无法回滚。共享目录中的副本不纳入管理。
+
+```sh
+python3 update.py check dsh zcode
+python3 update.py update dsh zcode
+python3 update.py rollback dsh zcode
+```
+
 ## 执行协议
 
 1. 依据 INSTALL.md 确定目标。使用已核对的 V0.3+ 仓库或解压包根目录，保留工具方便离线回滚。技能目录本身不包含更新脚本。仅检查运行第一行。当前端示例为 Codex，全部已安装端用 all，多端可列出端名。

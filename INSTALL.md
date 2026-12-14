@@ -17,17 +17,33 @@
 | Cursor | `cursor` | `~/.cursor/skills` |
 | OpenClaw | `openclaw` | `~/.openclaw/skills` |
 | Hermes Agent | `hermes` | `~/.hermes/skills` |
+| DeepSeek Harness | `dsh` | `~/.dsh/skills` |
+| ZCode | `zcode` | `~/.zcode/skills` |
 
 ## 执行与验证
 
-1. 检查 Git 和 Python 3.9+。在新建的临时目录获取下面的公开版本，不在业务仓库内写文件。以下示例以 Codex 为目标，按上表替换所有命令中的 `codex`。若用户明确指定多个端，用空格分隔。
-2. 从官方最新稳定发布读取版本标签，核对检出的标签、提交与发布记录。如无法核实则停止。先检查 `sync.py` 和待安装的技能内容，再预演。
+1. 检查 Git 和 Python 3.9+。在新建的临时目录获取下面的公开版本，不在业务仓库内写文件。以下示例以 Codex 为目标，按上表替换命令中的 `codex`。若用户明确指定多个端，用空格分隔。
+2. 从官方最新稳定发布读取版本标签，核对检出的标签、提交与发布记录。如无法核实则停止。先检查待安装的技能内容。
 
 ```sh
 tag=$(python3 -c 'import json,re,urllib.request as u; t=json.load(u.urlopen("https://api.github.com/repos/VTOAI/product-design-mentor/releases/latest",timeout=20))["tag_name"]; print(t) if re.fullmatch(r"v[0-9]+[.][0-9]+([.][0-9]+)?",t) else exit(1)') || exit 1
 git clone --depth 1 --branch "$tag" https://github.com/VTOAI/product-design-mentor.git source
 cd source
 git rev-parse HEAD
+```
+
+如果目标包含 DeepSeek Harness 或 ZCode 且最新稳定版仍为 v0.3，在上述临时克隆内执行以下命令。保留稳定版技能内容，仅从 main 取回七端工具。记录并检查工具提交和脚本差异，获取失败时停止。
+
+```sh
+git fetch --depth 1 origin refs/heads/main
+git rev-parse FETCH_HEAD
+git diff HEAD FETCH_HEAD -- sync.py update.py
+git restore --source=FETCH_HEAD --worktree -- sync.py update.py
+```
+
+检查脚本并预演。DeepSeek Harness 使用 `DSH_HOME` 或 `~/.dsh`，共享目录由 `DSH_AGENTS_HOME` 或 `~/.agents` 决定。同名共享副本保留原样，出现提示时复核宿主实际加载的路径。参见 [DeepSeek Harness 技能发现规则](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) 和 [ZCode 技能说明](https://zcode.z.ai/cn/docs/skill)。
+
+```sh
 python3 sync.py codex
 ```
 

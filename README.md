@@ -6,7 +6,7 @@
 
 ## 用一句话安装
 
-把这句话发给可以联网并操作本机文件的 Agent。适用于 Codex、Claude Code、Cursor、OpenClaw 和 Hermes。
+把这句话发给可以联网并操作本机文件的 Agent。适用于 Codex、Claude Code、Cursor、OpenClaw、Hermes、DeepSeek Harness 和 ZCode。
 
 ```text
 请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/INSTALL.md 安装 product-design-mentor 到当前 Agent 的个人技能目录，验证安装并告诉我如何调用。
@@ -30,7 +30,7 @@ python3 sync.py codex claude
 python3 sync.py codex claude --apply
 ```
 
-可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
+请使用 main 分支的工具管理 DeepSeek Harness 和 ZCode，原 v0.3 压缩包内的工具仅支持前五端。详见[安装指南](INSTALL.md)。 `sync.py` 可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`、`dsh`、`zcode`。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
 
 支持原生 Skill 的宿主也可以直接使用 [product-design-mentor](product-design-mentor/SKILL.md) 整个目录。自研 Agent 可按需加载 [portable.md](portable.md)。不需要个人课程仓库或 API 密钥即可阅读技能和模板。
 

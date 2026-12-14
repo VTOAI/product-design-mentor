@@ -6,7 +6,7 @@ import json
 import re
 import zipfile
 from urllib.request import urlopen
-from sync import NAME, ROOTS, SOURCE, STATE, digest, install, scan
+from sync import NAME, ROOTS, SOURCE, STATE, digest, install, scan, target_for
 
 REPO = 'VTOAI/' + NAME
 LIMIT = 8 * 1024 * 1024
@@ -110,12 +110,8 @@ def main():
         number(value)
         print('local' if args.local else 'stable', value)
     jobs = {}
-    paths = set()
     for agent in agents:
-        path = ROOTS[agent].expanduser()/'skills'/NAME
-        if path.is_symlink() or path.resolve() in paths:
-            raise SystemExit('Unsafe or duplicate path: ' + str(path))
-        paths.add(path.resolve())
+        path = target_for(agent)
         if not path.exists():
             print(agent, 'not installed, skipped')
             continue

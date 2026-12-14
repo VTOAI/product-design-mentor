@@ -11,8 +11,24 @@ ROOTS = {'codex': Path(os.environ.get('CODEX_HOME') or HOME/'.codex'),
          'claude': Path(os.environ.get('CLAUDE_CONFIG_DIR') or HOME/'.claude'),
          'cursor': HOME/'.cursor',
          'openclaw': Path(os.environ.get('OPENCLAW_STATE_DIR') or HOME/'.openclaw'),
-         'hermes': Path(os.environ.get('HERMES_HOME') or HOME/'.hermes')}
+         'hermes': Path(os.environ.get('HERMES_HOME') or HOME/'.hermes'),
+         'dsh': Path(os.environ.get('DSH_HOME') or HOME/'.dsh'),
+         'zcode': HOME/'.zcode'}
+SHARED = Path(os.environ.get('DSH_AGENTS_HOME') or HOME/'.agents').expanduser()/'skills'/NAME
 STATE = HOME/'.local/state'/NAME
+
+def target_for(agent):
+    target = ROOTS[agent].expanduser()/'skills'/NAME
+    resolved = target.resolve()
+    if target.is_symlink() or resolved in (SOURCE.resolve(), SHARED.resolve()):
+        raise SystemExit(f'Unsafe target: {target}')
+    for other, root in ROOTS.items():
+        if other != agent and resolved == (root.expanduser()/'skills'/NAME).resolve():
+            raise SystemExit(f'Duplicate target for {agent} and {other}: {target}')
+    if agent == 'dsh' and (SHARED.exists() or SHARED.is_symlink()):
+        print('Shared skill left unchanged, verify active skill in Harness:', SHARED)
+    return target
+
 
 def scan(folder):
     if folder.is_symlink() or not folder.is_dir():
@@ -29,9 +45,7 @@ def digest(data):
     return {k:hashlib.sha256(v).hexdigest() for k,v in data.items()}
 
 def install(agent, args, base):
-    target = ROOTS[agent].expanduser()/'skills'/NAME
-    if target.is_symlink() or target.resolve()==SOURCE.resolve():
-        raise SystemExit(f'Unsafe target: {target}')
+    target = target_for(agent)
     stamp = STATE/(agent+'.json')
     desired = {k:v for k,v in base.items() if agent=='codex' or not k.startswith('agents/')}
     old = scan(target) if target.exists() else {}
