@@ -2,7 +2,7 @@
 
 一个面向已有项目的跨 Agent 产品设计 Skill。用真实任务拆解界面，解释设计选择，并把诊断、交互原型和前端实施分开授权。
 
-**V0.3.1** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
+**V0.4** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
 
 ## 用一句话安装
 
@@ -18,6 +18,8 @@
 
 新增[产品拆解](product-design-mentor/references/product-analysis.md)与[经验提炼](product-design-mentor/references/retrospective.md)。可直接说“拆解次日核对任务的流程，指出何时容易误重试，最后给一条待验证的设计原则”。
 
+V0.4 新增「设计关键操作」通用方法，覆盖目标与预期、主操作与替代路径、权限与例外、最小必要范围、结果反馈与验证条件。它适用于支付恢复、权限分享、偏好设置等不同产品的关键流程，简单文案和视觉调整保持直接交付。
+
 <a id="manual-install"></a>
 ## 手动安装
 
@@ -30,7 +32,7 @@ python3 sync.py codex claude
 python3 sync.py codex claude --apply
 ```
 
-V0.3.1 发布包已内置七端安装、升级与回滚工具。`sync.py` 可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`、`dsh`、`zcode`。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
+随包提供的同步工具内置七端安装、升级与回滚。`sync.py` 可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`、`dsh`、`zcode`。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
 
 支持原生 Skill 的宿主也可以直接使用 [product-design-mentor](product-design-mentor/SKILL.md) 整个目录。自研 Agent 可按需加载 [portable.md](portable.md)。不需要个人课程仓库或 API 密钥即可阅读技能和模板。
 
