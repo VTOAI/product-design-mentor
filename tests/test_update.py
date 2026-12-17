@@ -119,4 +119,4 @@ class Maintenance(unittest.TestCase):
     def test_cases(self):
         cases = (ROOT/'tests/cases.md').read_text()
         self.assertEqual(re.findall(r'^\| (E\d+) \| .+ \| .+ \| .+ \|$',cases,re.M),
-                         [f'E{i:03}' for i in range(1,9)])
+                         [f'E{i:03}' for i in range(1,11)])

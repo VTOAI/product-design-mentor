@@ -1,4 +1,4 @@
-# Product Design Mentor V0.5
+# Product Design Mentor V0.5.1
 
 只在 [product-design-mentor](product-design-mentor/SKILL.md) 维护共用内容。各端使用本地快照，改完后运行同步，避免跨工具的符号链接限制。版本号指技能版本，评分表和设计语言各自独立版本。
 
