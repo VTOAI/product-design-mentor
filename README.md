@@ -4,6 +4,14 @@
 
 **V0.5.1** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
 
+> [!TIP]
+> **真实改版案例 · [已经交付，为什么还在等验收？](cases/task-detail.md)**
+>
+> 星星之火工作台经过四轮设计对比，将同一任务的写入回执从距页面顶部约 2,852 px 移到首屏约 271 px 处（1280 × 720 实页测量）。案例记录了如何解决提示冲突、交接开发方案并在实页验收。
+>
+> [阅读全文](cases/task-detail.md) · [查看两页 PDF](cases/task-detail.pdf) · [下载 HTML 后在浏览器打开](https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/cases/task-detail.html)
+> 对比图依据实页走查记录重绘。
+
 **推荐从这三个场景开始** · [真实页面评审](#review) · [已有项目 UI/UX 改版](#redesign) · [开发交接与前端验收](#handoff)
 
 [八个场景与提示词](#scenarios) · [手动安装](#manual-install)

@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>已经交付，为什么还在等验收？｜Product Design Mentor</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;color:#242239;background:#faf9fe;font:16px/1.7 system-ui,"PingFang SC",sans-serif}section{padding:5%}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header,footer{color:#6450c4;font-weight:650;font-size:14px;border-bottom:1px solid #dedbea;padding-bottom:14px}h1,h2{line-height:1.25;letter-spacing:-.035em;margin:32px 0 14px}h1{font-size:clamp(30px,4.7vw,46px)}h2{font-size:27px}p{margin:10px 0 20px}small,aside{color:#605e72;font-size:14px}aside{margin:12px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{background:white;border:1px solid #dedbea;border-radius:14px;padding:20px}article+article{border-color:#aa99ef}strong,a,em{color:#6145cd;font-style:normal}a{text-decoration:underline;text-underline-offset:4px}.metric{font-size:34px;font-weight:720;letter-spacing:-1px;line-height:1.5}.screen{border-top:1px solid #eceaf4;margin-top:12px;padding-top:14px;font-size:15px}.row{margin:8px 0}.fill,.outline{display:inline-block;border:1px solid #7354db;padding:4px 11px;color:#6449c3;border-radius:7px}.fill{background:#6449c3;color:white}.old,.new,blockquote{padding:10px 14px;border-radius:7px;margin:14px 0;background:#f4f3f8}.new,blockquote{background:#f0ecff;color:#443497}.cut{border-top:1px dashed #b7b3ca;margin:14px 0;padding-top:10px;color:#666177;font-size:14px}.step{display:grid;grid-template-columns:36px 1fr;gap:6px;border-top:1px solid #dedbea;padding:12px 0}.step strong{font-variant-numeric:tabular-nums}.step b{display:block}footer{margin-top:24px;border-top:1px solid #dedbea;border-bottom:0;padding-top:15px}summary{cursor:pointer;padding:9px 0;color:#6145cd}blockquote{border-left:3px solid #7557d6}details p{font-size:14px}section+section{border-top:1px solid #dedbea}
+@media(max-width:680px){.pair{grid-template-columns:1fr}article{padding:15px}}
+@page{size:A4;margin:15mm}@media print{body{background:white;font-size:14px;print-color-adjust:exact}section{padding:0;break-after:page}section:last-child{break-after:auto}h1{font-size:34px}h2{font-size:23px;margin-top:22px}.pair{grid-template-columns:1fr 1fr}article{padding:14px}.screen,aside,small{font-size:13px}details{display:none}.step{padding:9px 0}}
+</style>
+<section><header><span>Product Design Mentor　/　设计实战</span><span>星星之火 · 任务详情页 V0.1</span></header>
+<h1>已经交付，为什么还在等验收？</h1>
+<p>第二天打开 AI 开发工作台，想看看昨晚生成的小游戏有没有写入文件。标题旁写着「已交付」，往下却看到「等待预览和验收」。到底还需不需要再操作一次？</p>
+<h2>同一个任务，两种阅读顺序</h2>
+<aside>根据实页记录重绘的结构示意，非截图，间距不按比例。数字为写入回执距页面顶部的约数。</aside>
+<div class="pair"><article><small>改版前　/　先读到旧提示</small><div class="metric">≈ 2,852 px</div>
+<div class="screen"><div class="row"><b>生成小游戏</b><small>已交付</small></div><small>项目 · 服务 · 执行信息</small>
+<div class="row"><span class="fill">调整后重新派工</span></div><div class="old">页面已生成，等待预览和验收</div><span class="outline">运行预览</span>
+<div class="cut">↓　实现方案、验收清单、长报告……</div>已验收并写入 index.html</div></article>
+<article><small>改版后　/　首屏可核对写入结果</small><div class="metric"><strong>≈ 271 px</strong></div>
+<div class="screen"><div class="row"><b>生成小游戏</b><small>已交付</small></div><div class="new"><b>已验收并写入 index.html</b></div>
+<div class="row"><span class="outline">运行预览</span><em>调整后重新派工</em></div>
+<div class="cut">交付摘要</div>变更范围 · 验证结果 · 潜在风险
+<details><summary>执行记录 · 查看旧提示</summary><p>生成阶段曾显示「页面已生成，等待预览和验收」。后续写入回执已确认文件落盘。</p></details></div></article></div>
+<h2>为什么没把「已交付」做得更醒目？</h2>
+<p>用户已经看到了状态，缺的是能核对的事实。把这次执行写入的文件名放到标题附近，用户就能判断下一步是运行预览，还是继续排查。旧提示留在执行记录里，排障时仍可查到。</p>
+<aside>实页测量 · 同一已交付任务，桌面视口 1280 × 720。回执从首屏外移入首屏。位置变化不能推算为操作提速或误操作减少。</aside>
+<footer><span>01　/　问题与改版</span><span>2026.12.17　项目走查</span></footer></section>
+<section><header><span>Product Design Mentor　/　设计实战</span><span>评审 → 对比 → 交接 → 验收</span></header>
+<h2>四轮对比，解决四个具体问题</h2>
+<p>保留工作台原有的浅色面板、紫色强调和轻边框。四轮原型由同一位体验者反馈，以下是方案取舍。</p>
+<div class="step"><strong>01</strong><div><b>把结果放在前面，其他操作放哪里？</b>进展和预览前移后，回访更容易看懂。但把重新派工移到长报告末尾，又让它难以找到。</div></div>
+<div class="step"><strong>02</strong><div><b>低频操作也要容易找到</b>把「调整后重新派工」移回预览旁，用文字降低强调。「运行预览」用描边，两个入口同屏可见。</div></div>
+<div class="step"><strong>03</strong><div><b>报告很长，为什么不只显示前 20 行？</b>前 20 行可能截断章节，也可能漏掉风险。摘要直接呈现结果、变更、验证和风险，报告按节展开。行数限制只留给源码预览。</div></div>
+<div class="step"><strong>04</strong><div><b>一次失败，应该鼓励重试吗？</b>同组操作保持相对位置。确认未送达且网络恢复时突出重试，超时且已停止时突出调整后重新派工。结果未知时先核实，避免重复执行。</div></div>
+<h2>交接时，发现原型少了一步</h2>
+<p>原型里的验收只记录意见，真实开发任务会写入文件。交接文档明确要求展示目标目录和文件清单，取消时不提交，确认后核对当前执行的写入回执。写入成功也不代表已经发布。</p>
+<h2>哪些结果经过了验证？</h2>
+<p><b>真实页面</b>　同一任务在 390 × 844、320 × 844 模拟视口中，回执约在 y=249、286 px，两个操作都在首屏，页面无横向溢出。</p>
+<p><b>隔离验证</b>　用临时目录和三文件样本确认取消无提交、确认后回执列出全部文件。项目自动化测试另有前端 39 项、后端 125 项通过。</p>
+<aside>尚未测量多人理解率、真实手机操作耗时或误触率。此案例展示项目设计方法，未做有无 Skill 的效果对照。</aside>
+<blockquote><b>在你的项目里试一次</b><br>用 Product Design Mentor 只读评审用户次日回访的流程。找出当前结果与历史提示冲突的地方，说明用户可能做错什么，给出最小改动和实页验收方法。不要修改源码。</blockquote>
+<footer><span>02　/　设计取舍与证据</span><a href="https://github.com/VTOAI/product-design-mentor">GitHub ↗ VTOAI / product-design-mentor</a></footer></section></html>
