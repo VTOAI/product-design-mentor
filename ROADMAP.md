@@ -7,6 +7,6 @@
 - V0.5 升级设计评审与实现交接，强调证据等级、用户决定、真实能力映射和实现后的实际验证。
 - 后续根据复盘证据筛选通用原则，保留产品特有约束。版本安排以实际验证为准。
 
-## V0.6 候选 · 未发布
+## V0.6 · 交付与验收设计
 
-[交付与验收设计](product-design-mentor/references/delivery-acceptance.md)按需使用，覆盖多维进度、逐项证据、变更后的局部复验及可行动的状态提示。行为验证见 [E011–E016](tests/cases.md)。现行稳定版仍为 V0.5.1。
+[交付与验收设计](product-design-mentor/references/delivery-acceptance.md)按需使用，覆盖多维进度、逐项证据、变更后的局部复验及可行动的状态提示。行为回归场景见 [E011–E016](tests/cases.md)。
