@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -35,7 +36,7 @@ class Maintenance(unittest.TestCase):
             target = self.home/('.'+agent)/'skills'/sync.NAME
             core = target/'SKILL.md'
             core.write_text(core.read_text().replace('V'+update.VERSION,'V0.2'))
-            for name in ('maintenance','retrospective','product-analysis'):
+            for name in ('maintenance','retrospective','product-analysis','delivery-acceptance'):
                 (target/'references'/(name+'.md')).unlink()
             stamp = self.state/(agent+'.json')
             stamp.write_text(json.dumps(dict(path=str(target),files=sync.digest(sync.scan(target)))))
@@ -103,7 +104,12 @@ class Maintenance(unittest.TestCase):
 
     def test_remote_archive(self):
         name = f'{sync.NAME}-v{update.VERSION}.zip'
-        data = (ROOT.parent/name).read_bytes()
+        # Build from current sources without overwriting a stable archive of the same version.
+        staging = self.home/'build'
+        shutil.copytree(ROOT, staging, ignore=shutil.ignore_patterns('.git', '__pycache__'))
+        subprocess.run([sys.executable, 'pack.py'], cwd=staging, check=True, capture_output=True)
+        data = (self.home/name).read_bytes()
+        self.assertEqual((staging/'portable.md').read_bytes(), (ROOT/'portable.md').read_bytes())
         asset = dict(name=name,digest='sha256:'+hashlib.sha256(data).hexdigest())
         with patch.object(update,'fetch',return_value=data):
             files = update.release_files(dict(assets=[asset]),update.VERSION)
@@ -119,4 +125,4 @@ class Maintenance(unittest.TestCase):
     def test_cases(self):
         cases = (ROOT/'tests/cases.md').read_text()
         self.assertEqual(re.findall(r'^\| (E\d+) \| .+ \| .+ \| .+ \|$',cases,re.M),
-                         [f'E{i:03}' for i in range(1,11)])
+                         [f'E{i:03}' for i in range(1,17)])
