@@ -1,18 +1,10 @@
 # Product Design Mentor
 
-一个面向已有项目的跨 Agent 产品设计 Skill。用真实任务拆解界面，解释设计选择，并把诊断、交互原型和前端实施分开授权。
+让 AI 编程助手从用户任务出发，评审真实页面、对比交互方案，并把设计决策整理成开发说明和可验证的验收标准。默认只读评审，制作原型和修改前端代码分别授权。
 
 **稳定版 V0.6** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
 
 V0.6 新增 [交付与验收设计](product-design-mentor/references/delivery-acceptance.md)，按需核对交付进度、逐项验证和变更后的证据有效性。下方一句话安装仍使用稳定发布版。
-
-> [!TIP]
-> **真实改版案例 · [已经交付，为什么还在等验收？](cases/task-detail.md)**
->
-> 星星之火工作台经过四轮设计对比，将同一任务的写入回执从距页面顶部约 2,852 px 移到首屏约 271 px 处（1280 × 720 实页测量）。案例记录了如何解决提示冲突、交接开发方案并在实页验收。
->
-> [阅读全文](cases/task-detail.md) · [查看两页 PDF](cases/task-detail.pdf) · [下载 HTML 后在浏览器打开](https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/cases/task-detail.html)
-> 对比图依据实页走查记录重绘。
 
 **推荐从这三个场景开始** · [真实页面评审](#review) · [已有项目 UI/UX 改版](#redesign) · [开发交接与前端验收](#handoff)
 
