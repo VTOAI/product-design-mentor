@@ -20,7 +20,7 @@ for f in refs:
     body+='\n\n---\n\n## 附录 '+f.name+'\n\n'+f.read_text()
 items=[core,*refs,source/'agents/openai.yaml',root/'sync.py',root/'legacy.json',root/'GUIDE.md',root/'pack.py']
 items.extend(root/name for name in ('VERSION','update.py','CHANGELOG.md','ROADMAP.md','UPDATE.md','INSTALL.md','README.md','tests/cases.md'))
-items.extend(root/name for name in ('LICENSE','PILOT.md','cases/task-detail.md','cases/task-detail.html','cases/task-detail.pdf'))
+items.extend(root/name for name in ('LICENSE','PILOT.md'))
 payload={f.relative_to(root).as_posix():f.read_bytes() for f in items}
 payload['portable.md']=body.strip().encode()+b'\n'
 if any(re.search(rb'/(Users|home)/',data) for data in payload.values()):

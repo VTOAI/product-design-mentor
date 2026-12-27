@@ -10,3 +10,7 @@
 ## V0.6 · 交付与验收设计
 
 [交付与验收设计](product-design-mentor/references/delivery-acceptance.md)按需使用，覆盖多维进度、逐项证据、变更后的局部复验及可行动的状态提示。行为回归场景见 [E011–E016](tests/cases.md)。
+
+## V0.7 · 信息架构与跨入口体验
+
+按需选读[首页与待办](product-design-mentor/references/workspace-design.md)和[搜索与导航](product-design-mentor/references/search-navigation.md)。扩展交付与验收指南中的 AI 辅助核对和统计口径。普通视觉调整沿用原流程。

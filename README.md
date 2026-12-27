@@ -2,9 +2,9 @@
 
 让 AI 编程助手从用户任务出发，评审真实页面、对比交互方案，并把设计决策整理成开发说明和可验证的验收标准。默认只读评审，制作原型和修改前端代码分别授权。
 
-**稳定版 V0.6** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
+**稳定版 V0.7** · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
 
-V0.6 新增 [交付与验收设计](product-design-mentor/references/delivery-acceptance.md)，按需核对交付进度、逐项验证和变更后的证据有效性。下方一句话安装仍使用稳定发布版。
+V0.7 新增[首页与待办](product-design-mentor/references/workspace-design.md)、[搜索与导航](product-design-mentor/references/search-navigation.md)，并增强[交付与验收设计](product-design-mentor/references/delivery-acceptance.md)。按需处理待办去重、搜索范围、跨入口返回和 AI 辅助核对。
 
 **推荐从这三个场景开始** · [真实页面评审](#review) · [已有项目 UI/UX 改版](#redesign) · [开发交接与前端验收](#handoff)
 
@@ -185,11 +185,11 @@ Claude Code 示例
 
 ## Codex 与 Claude Code 小范围试用
 
-先用 V0.6 和脱敏材料完成一次只读评审，核对宿主是否实际加载 Skill、结论是否有可复核证据，以及开发能否据此验收。[试用方案与记录表](PILOT.md)
+先用 V0.7 和脱敏材料完成一次只读评审，核对宿主是否实际加载 Skill、结论是否有可复核证据，以及开发能否据此验收。[试用方案与记录表](PILOT.md)
 
 ## 授权说明
 
-本项目采用 [MIT 许可证](LICENSE)。使用、修改和再分发时请遵守许可证条款，包括保留版权声明和许可文本。V0.6 发布包内附许可证全文。
+本项目采用 [MIT 许可证](LICENSE)。使用、修改和再分发时请遵守许可证条款，包括保留版权声明和许可文本。V0.7 发布包内附许可证全文。
 
 使用和试用时仅提供你有权分享的材料。提交反馈前请移除客户信息、密钥、个人路径和未公开项目内容。
 
