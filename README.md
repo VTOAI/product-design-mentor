@@ -40,7 +40,7 @@ python3 sync.py codex claude
 python3 sync.py codex claude --apply
 ```
 
-随包提供的同步工具内置七端安装、升级与回滚。`sync.py` 可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`、`dsh`、`zcode`。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
+主分支工具支持七端与共享目录的安装、升级和回滚。V0.7 及更早发布包仍使用旧工具，管理共享目录请使用主分支脚本。`sync.py` 可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`、`dsh`、`zcode`、`shared`。用 `all` 选择全部八个位置。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
 
 支持原生 Skill 的宿主也可以直接使用 [product-design-mentor](product-design-mentor/SKILL.md) 整个目录。自研 Agent 可按需加载 [portable.md](portable.md)。不需要个人课程仓库或 API 密钥即可阅读技能和模板。
 

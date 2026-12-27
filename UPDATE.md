@@ -9,13 +9,27 @@
 
 ## DeepSeek Harness 和 ZCode
 
-原 v0.3 发布包中的脚本只识别五端。请解压 v0.3.1 或更新的发布包，进入解压目录使用随包提供的工具。以下命令默认预演，更新或回滚时仅选择所需动作和已授权的端，核对后追加 `--apply`。首次安装没有较低版本备份时无法回滚。共享目录中的副本不纳入管理。
+原 v0.3 发布包中的脚本只识别五端。请解压 v0.3.1 或更新的发布包，进入解压目录使用随包提供的工具。以下命令默认预演，更新或回滚时仅选择所需动作和已授权的端，核对后追加 `--apply`。首次安装没有较低版本备份时无法回滚。管理共享目录需使用支持 shared 的新版工具。
 
 ```sh
 python3 update.py check dsh zcode
 python3 update.py update dsh zcode
 python3 update.py rollback dsh zcode
 ```
+
+## 共享目录与全部副本
+
+主分支新增 `shared`，默认位置为 `~/.agents/skills/product-design-mentor`，可用 DSH_AGENTS_HOME 指定根目录。V0.7 及更早 ZIP 不包含新版工具。仅指定 dsh 不会改动共享副本。
+
+- 安装或登记同版副本用 `python3 sync.py shared`。全新安装八份用 `python3 sync.py all`。从可信的目标版本运行，预演后加 --apply。
+- 检查、升级和回滚分别用 `python3 update.py check shared`、`python3 update.py update shared`、`python3 update.py rollback shared`。换成 all 覆盖所有已安装位置，跳过未安装端。各端独立选择上一个可验证的较低版本，版本可能不同。
+- 同版完全一致的共享副本可登记。旧版未受管副本请先用对应版本的内容登记。无清单的历史手工备份不参与自动回滚。
+
+## 维护者发布与本机同步
+
+在维护者本机准备干净的发布提交并推送对应标签。运行 `sh publish.sh` 预检。获准发布并同步后运行 `sh publish.sh --apply /绝对路径/发布说明.md`，自动打包、创建 GitHub 正式 Release，再下载对应标签资产，核对摘要及技能文件，一次预检后同步八个位置，缺失时安装。已有副本高于目标版本时停止同步。
+
+已发布或同步中断时不重复发布。切到对应版本的工具目录，运行 `python3 update.py sync-release all` 预演，核对后追加 --apply。仅在 GitHub 网页发布不会触发本机写入。工具不在后台轮询。
 
 ## 执行协议
 

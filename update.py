@@ -4,6 +4,9 @@ import hashlib
 import io
 import json
 import re
+import shutil
+import subprocess
+from urllib.error import HTTPError
 import zipfile
 from urllib.request import urlopen
 from sync import NAME, ROOTS, SOURCE, STATE, digest, install, scan, target_for
@@ -29,8 +32,18 @@ def version(files):
 
 
 def fetch(url):
-    with urlopen(url, timeout=25) as response:
-        data = response.read(LIMIT + 1)
+    try:
+        with urlopen(url, timeout=25) as response:
+            data = response.read(LIMIT + 1)
+    except HTTPError as error:
+        prefix = f'https://api.github.com/repos/{REPO}/releases/'
+        if error.code not in (403, 429) or not url.startswith(prefix) or not shutil.which('gh'):
+            raise
+        result = subprocess.run(['gh','api','--hostname','github.com',url.removeprefix('https://api.github.com/')],
+                                stdout=subprocess.PIPE, timeout=30)
+        if result.returncode:
+            raise SystemExit('Release metadata unavailable')
+        data = result.stdout
     if len(data) > LIMIT:
         raise SystemExit('Download too large')
     return data
@@ -81,9 +94,32 @@ def previous(agent, path, current):
     raise SystemExit('No verified earlier backup for ' + agent)
 
 
+def sync_release(apply):
+    # Pin to this checkout rather than racing the latest-release redirect.
+    number(VERSION)
+    tag = 'v' + VERSION
+    release = json.loads(fetch(f'https://api.github.com/repos/{REPO}/releases/tags/{tag}'))
+    if release.get('tag_name') != tag or release.get('draft') or release.get('prerelease'):
+        raise SystemExit('Expected stable release ' + tag)
+    files = release_files(release, VERSION)
+    validate(files, VERSION)
+    if files != scan(SOURCE):
+        raise SystemExit('Release differs from checkout')
+    options = argparse.Namespace(kb=None, migrate=False, apply=False)
+    for agent in ROOTS:
+        path = target_for(agent)
+        if path.exists() and number(version(scan(path))) > number(VERSION):
+            raise SystemExit('Refusing downgrade: ' + agent)
+        install(agent, options, files)
+    if apply:
+        options.apply = True
+        for agent in ROOTS:
+            install(agent, options, files)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['check','update','rollback'])
+    parser.add_argument('action', choices=['check','update','rollback','sync-release'])
     parser.add_argument('agents', nargs='*', choices=None, metavar='AGENT')
     parser.add_argument('--local', action='store_true', help='use this checkout')
     parser.add_argument('--apply', action='store_true')
@@ -95,6 +131,11 @@ def main():
     agents = ROOTS if args.agents in ([], ['all']) else dict.fromkeys(args.agents)
     if set(agents) - ROOTS.keys():
         parser.error('choose all or ' + ', '.join(ROOTS))
+    if args.action == 'sync-release':
+        if args.local or args.agents != ['all']:
+            parser.error('sync-release requires all and a published release')
+        sync_release(args.apply)
+        return
     base = None
     if args.action != 'rollback':
         if args.local:

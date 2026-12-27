@@ -33,7 +33,7 @@ class Maintenance(unittest.TestCase):
 
     def simulate_old_install(self, agents):
         for agent in agents:
-            target = self.home/('.'+agent)/'skills'/sync.NAME
+            target = self.home/('.agents' if agent=='shared' else '.'+agent)/'skills'/sync.NAME
             core = target/'SKILL.md'
             core.write_text(core.read_text().replace('V'+update.VERSION,'V0.2'))
             for name in ('maintenance','retrospective','product-analysis','delivery-acceptance'):
@@ -47,14 +47,14 @@ class Maintenance(unittest.TestCase):
         self.assertEqual(proc.returncode != 0,fail,proc.stdout+proc.stderr)
         return proc.stdout+proc.stderr
 
-    def test_seven_hosts(self):
-        extra = ('cursor','openclaw','hermes','dsh','zcode')
+    def test_seven_hosts_and_shared(self):
+        extra = ('cursor','openclaw','hermes','dsh','zcode','shared')
         self.cli(*extra,script='sync.py')
         self.assertFalse((self.home/'.dsh').exists())
         self.cli(*extra,'--apply',script='sync.py')
-        self.assertEqual(self.cli(*extra,script='sync.py').count('current'),5)
+        self.assertEqual(self.cli(*extra,script='sync.py').count('current'),6)
         self.simulate_old_install(extra)
-        targets = [self.home/('.'+a)/'skills'/sync.NAME for a in sync.ROOTS]
+        targets = [self.home/('.agents' if a=='shared' else '.'+a)/'skills'/sync.NAME for a in sync.ROOTS]
         before = [sync.scan(p) for p in targets]
         self.cli('update','all','--local','--apply')
         for path in targets:
@@ -67,11 +67,56 @@ class Maintenance(unittest.TestCase):
         shared = self.home/'shared/skills'/sync.NAME
         shared.mkdir(parents=True)
         (shared/'SKILL.md').write_text('private')
-        self.assertIn('Shared skill',self.cli('dsh','--apply',script='sync.py'))
+        self.cli('dsh','--apply',script='sync.py')
+        self.assertIn('Conflict',self.cli('shared','--apply',script='sync.py',fail=True))
         self.assertEqual(sync.scan(shared),{'SKILL.md': b'private'})
         self.assertIn(str(self.home/'custom'),self.cli('check','dsh','--local'))
         self.env['DSH_HOME'] = self.env['DSH_AGENTS_HOME']
-        self.assertIn('Unsafe target',self.cli('dsh','--apply',script='sync.py',fail=True))
+        self.assertIn('Duplicate target',self.cli('dsh','--apply',script='sync.py',fail=True))
+
+    def test_shared_adoption_and_privacy(self):
+        self.env['DSH_AGENTS_HOME'] = str(self.home/'custom')
+        target = self.home/'custom/skills'/sync.NAME
+        shutil.copytree(sync.SOURCE,target)
+        self.cli('all','--apply',script='sync.py')
+        self.assertEqual(sync.scan(target),sync.scan(sync.SOURCE))
+        self.assertTrue((self.state/'shared.json').is_file())
+        self.assertFalse((target/'references/local-root.txt').exists())
+        self.assertIn('No verified',self.cli('rollback','shared','--apply',fail=True))
+
+    def test_release_sync(self):
+        roots = {a:self.home/('.agents' if a=='shared' else '.'+a) for a in sync.ROOTS}
+        release = dict(tag_name='v'+update.VERSION, draft=False, prerelease=False)
+        with patch.dict(sync.ROOTS,roots), patch.object(sync,'STATE',self.state), \
+             patch.object(update,'fetch',return_value=json.dumps(release)), \
+             patch.object(update,'release_files',return_value=sync.scan(sync.SOURCE)), \
+             patch('builtins.print'):
+            shared = sync.target_for('shared')
+            update.sync_release(False)
+            self.assertFalse(shared.exists())
+            update.sync_release(True)
+            self.assertEqual(sync.scan(shared),sync.scan(sync.SOURCE))
+            self.assertEqual(update.version(sync.scan(self.codex)),update.VERSION)
+            self.assertTrue(self.hint.exists())
+            (shared/'extra').touch()
+            with self.assertRaisesRegex(SystemExit,'Release differs|Conflict'):
+                update.sync_release(True)
+
+    def test_shared_conflict_stops_batch(self):
+        target = self.home/'.agents/skills'/sync.NAME
+        target.mkdir(parents=True)
+        (target/'SKILL.md').write_text('local changes')
+        self.assertIn('Conflict',self.cli('all','--apply',script='sync.py',fail=True))
+        self.assertEqual(update.version(sync.scan(self.codex)),'0.2')
+        self.assertFalse((self.home/'.cursor').exists())
+
+    def test_rate_limit_fallback(self):
+        url = f'https://api.github.com/repos/{update.REPO}/releases/latest'
+        with patch.object(update,'urlopen',side_effect=update.HTTPError(url,403,'limit',{},None)), \
+             patch.object(update.shutil,'which',return_value='gh'), \
+             patch.object(update.subprocess,'run',return_value=subprocess.CompletedProcess([],0,b'{}')) as run:
+            self.assertEqual(update.fetch(url),b'{}')
+            self.assertEqual(run.call_args.args[0],['gh','api','--hostname','github.com','repos/'+update.REPO+'/releases/latest'])
 
     def test_duplicate_target(self):
         self.env['DSH_HOME'] = str(self.home/'.zcode')

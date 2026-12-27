@@ -19,6 +19,8 @@
 | Hermes Agent | `hermes` | `~/.hermes/skills` |
 | DeepSeek Harness | `dsh` | `~/.dsh/skills` |
 | ZCode | `zcode` | `~/.zcode/skills` |
+| 共享目录 | `shared` | `~/.agents/skills` |
+| 七端及共享目录 | `all` | 上述八个位置 |
 
 ## 执行与验证
 
@@ -32,13 +34,13 @@ cd source
 git rev-parse HEAD
 ```
 
-V0.3.1 起，七端共用发布包中的脚本。检查脚本并预演。DeepSeek Harness 使用 `DSH_HOME` 或 `~/.dsh`，共享目录由 `DSH_AGENTS_HOME` 或 `~/.agents` 决定。同名共享副本保留原样，出现提示时复核宿主实际加载的路径。参见 [DeepSeek Harness 技能发现规则](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) 和 [ZCode 技能说明](https://zcode.z.ai/cn/docs/skill)。
+V0.3.1 起，七端共用发布包中的脚本。检查脚本并预演。DeepSeek Harness 使用 `DSH_HOME` 或 `~/.dsh`，共享目录由 `DSH_AGENTS_HOME` 或 `~/.agents` 决定。单端安装仅处理指定位置。共享目录单独使用 shared，全部使用 all。V0.7 及更早发布包的工具不支持这两个安装参数。若标签中的 sync.py 缺少 shared，请将已核对的主分支 sync.py 单独复制到临时标签检出目录替换旧工具，保留标签中的技能内容。参见 [DeepSeek Harness 技能发现规则](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) 和 [ZCode 技能说明](https://zcode.z.ai/cn/docs/skill)。
 
 ```sh
 python3 sync.py codex
 ```
 
-3. 确认预演路径属于预期用户和宿主。自定义配置目录可能覆盖默认路径。遇到冲突、符号链接或本地修改，保留原文件并报告。仅请求安装时，若显示 `update`，先确认用户是否希望升级。显示 `current` 可直接验证。对 `new` 执行下列安装和复查。
+3. 确认预演路径属于预期用户和宿主。自定义配置目录可能覆盖默认路径。遇到冲突、符号链接或本地修改，保留原文件并报告。仅请求安装时，若显示 `update`，先确认用户是否希望升级。已有共享目录显示 `current` 时，首次纳管也执行 --apply 登记文件清单。对 `new` 执行下列安装和复查。
 
 ```sh
 python3 sync.py codex --apply

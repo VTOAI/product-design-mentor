@@ -14,19 +14,17 @@ ROOTS = {'codex': Path(os.environ.get('CODEX_HOME') or HOME/'.codex'),
          'hermes': Path(os.environ.get('HERMES_HOME') or HOME/'.hermes'),
          'dsh': Path(os.environ.get('DSH_HOME') or HOME/'.dsh'),
          'zcode': HOME/'.zcode'}
-SHARED = Path(os.environ.get('DSH_AGENTS_HOME') or HOME/'.agents').expanduser()/'skills'/NAME
+ROOTS['shared'] = Path(os.environ.get('DSH_AGENTS_HOME') or HOME/'.agents')
 STATE = HOME/'.local/state'/NAME
 
 def target_for(agent):
     target = ROOTS[agent].expanduser()/'skills'/NAME
     resolved = target.resolve()
-    if target.is_symlink() or resolved in (SOURCE.resolve(), SHARED.resolve()):
+    if target.is_symlink() or resolved == SOURCE.resolve():
         raise SystemExit(f'Unsafe target: {target}')
     for other, root in ROOTS.items():
         if other != agent and resolved == (root.expanduser()/'skills'/NAME).resolve():
             raise SystemExit(f'Duplicate target for {agent} and {other}: {target}')
-    if agent == 'dsh' and (SHARED.exists() or SHARED.is_symlink()):
-        print('Shared skill left unchanged, verify active skill in Harness:', SHARED)
     return target
 
 
@@ -47,7 +45,7 @@ def digest(data):
 def install(agent, args, base):
     target = target_for(agent)
     stamp = STATE/(agent+'.json')
-    desired = {k:v for k,v in base.items() if agent=='codex' or not k.startswith('agents/')}
+    desired = {k:v for k,v in base.items() if (agent in ('codex','shared') or not k.startswith('agents/')) and k!='references/local-root.txt'}
     old = scan(target) if target.exists() else {}
     if getattr(args,'installed_only',False) and not old:
         raise SystemExit(f'Installation missing: {target}')
@@ -96,7 +94,7 @@ def install(agent, args, base):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('agents',nargs='+',choices=ROOTS)
+    parser.add_argument('agents',nargs='+',choices=[*ROOTS,'all'])
     parser.add_argument('--apply',action='store_true',help='write files (default: preview)')
     parser.add_argument('--kb',type=Path,help='local Codex-only knowledge root')
     parser.add_argument('--migrate',action='store_true',help='accept exact original Codex v0.1')
@@ -104,7 +102,9 @@ if __name__=='__main__':
     base=scan(SOURCE)
     if not {'SKILL.md','agents/openai.yaml','references/handoff.md','references/continuity.md'}<=base.keys() or any(not (k=='SKILL.md' or k=='agents/openai.yaml' or k.startswith('references/') and k.endswith('.md')) for k in base):
         raise SystemExit('Incomplete or unexpected source files')
-    agents=list(dict.fromkeys(args.agents))
+    if 'all' in args.agents and args.agents != ['all']:
+        parser.error('use all alone')
+    agents = list(ROOTS) if args.agents == ['all'] else list(dict.fromkeys(args.agents))
     if args.apply:
         preview=argparse.Namespace(**vars(args))
         preview.apply=False
