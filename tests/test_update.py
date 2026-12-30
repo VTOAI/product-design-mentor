@@ -8,12 +8,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import sync
 import update
 
 ROOT = sync.SOURCE.parent
+V08_GUIDES = ('operation-recovery','execution-progress')
 
 
 class Maintenance(unittest.TestCase):
@@ -31,13 +33,17 @@ class Maintenance(unittest.TestCase):
         self.cli('codex','claude','--apply','--kb',str(kb.parent),script='sync.py')
         self.simulate_old_install(('codex','claude'))
 
-    def simulate_old_install(self, agents):
+    def simulate_old_install(self, agents, version='0.2'):
+        missing = V08_GUIDES
+        if version == '0.2':
+            missing += ('maintenance','retrospective','product-analysis','delivery-acceptance',
+                        'workspace-design','search-navigation')
         for agent in agents:
             target = self.home/('.agents' if agent=='shared' else '.'+agent)/'skills'/sync.NAME
             core = target/'SKILL.md'
-            core.write_text(core.read_text().replace('V'+update.VERSION,'V0.2'))
-            for name in ('maintenance','retrospective','product-analysis','delivery-acceptance'):
-                (target/'references'/(name+'.md')).unlink()
+            core.write_text(core.read_text().replace('V'+update.VERSION,'V'+version))
+            for name in missing:
+                (target/'references'/(name+'.md')).unlink(missing_ok=True)
             stamp = self.state/(agent+'.json')
             stamp.write_text(json.dumps(dict(path=str(target),files=sync.digest(sync.scan(target)))))
 
@@ -53,12 +59,15 @@ class Maintenance(unittest.TestCase):
         self.assertFalse((self.home/'.dsh').exists())
         self.cli(*extra,'--apply',script='sync.py')
         self.assertEqual(self.cli(*extra,script='sync.py').count('current'),6)
-        self.simulate_old_install(extra)
+        self.simulate_old_install(extra,version='0.7')
         targets = [self.home/('.agents' if a=='shared' else '.'+a)/'skills'/sync.NAME for a in sync.ROOTS]
         before = [sync.scan(p) for p in targets]
         self.cli('update','all','--local','--apply')
         for path in targets:
             self.assertEqual(update.version(sync.scan(path)),update.VERSION)
+            for guide in V08_GUIDES:
+                ref = 'references/'+guide+'.md'
+                self.assertEqual((path/ref).read_bytes(),(sync.SOURCE/ref).read_bytes())
         self.cli('rollback','all','--apply')
         self.assertEqual(before,[sync.scan(p) for p in targets])
 
@@ -155,6 +164,9 @@ class Maintenance(unittest.TestCase):
         subprocess.run([sys.executable, 'pack.py'], cwd=staging, check=True, capture_output=True)
         data = (self.home/name).read_bytes()
         self.assertEqual((staging/'portable.md').read_bytes(), (ROOT/'portable.md').read_bytes())
+        with zipfile.ZipFile(self.home/name) as archive:
+            for filename in ('portable.md','tests/cases.md'):
+                self.assertEqual(archive.read(f'mentor-v{update.VERSION}/'+filename),(ROOT/filename).read_bytes())
         asset = dict(name=name,digest='sha256:'+hashlib.sha256(data).hexdigest())
         with patch.object(update,'fetch',return_value=data):
             files = update.release_files(dict(assets=[asset]),update.VERSION)
@@ -167,7 +179,19 @@ class Maintenance(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit,'Unexpected'):
                 update.validate(files,update.VERSION)
 
+    def test_on_demand_guides(self):
+        core = (sync.SOURCE/'SKILL.md').read_text()
+        portable = (ROOT/'portable.md').read_text()
+        for guide in V08_GUIDES:
+            filename = guide+'.md'
+            self.assertIn(f'](references/{filename})',core)
+            self.assertIn(f'（附录 {filename}）',portable)
+            self.assertEqual(portable.count(f'## 附录 {filename}\n'),1)
+            content = (sync.SOURCE/'references'/filename).read_text().strip()
+            self.assertTrue(content)
+            self.assertIn(f'## 附录 {filename}\n\n{content}',portable)
+
     def test_cases(self):
         cases = (ROOT/'tests/cases.md').read_text()
-        self.assertEqual(re.findall(r'^\| (E\d+) \| .+ \| .+ \| .+ \|$',cases,re.M),
-                         [f'E{i:03}' for i in range(1,17)])
+        self.assertEqual(re.findall(r'^\| (E\d+) \|(?: [^|\n]+ \|){3}$',cases,re.M),
+                         [f'E{i:03}' for i in range(1,23)])

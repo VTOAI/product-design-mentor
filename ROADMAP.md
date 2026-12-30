@@ -14,3 +14,9 @@
 ## V0.7 · 信息架构与跨入口体验
 
 按需选读[首页与待办](product-design-mentor/references/workspace-design.md)和[搜索与导航](product-design-mentor/references/search-navigation.md)。扩展交付与验收指南中的 AI 辅助核对和统计口径。普通视觉调整沿用原流程。
+
+## V0.8 · 复杂任务与异常恢复设计
+
+[操作中断与恢复](product-design-mentor/references/operation-recovery.md)回答能否继续、会重做哪些步骤和何时交给人工。[执行进度与依赖](product-design-mentor/references/execution-progress.md)回答谁在等谁、重试耗时和费用如何核对。首页按独立决定组织待办，详情按验收缺口追溯证据。
+
+用 [E017–E022](tests/cases.md) 核对批量邮件、视频合成、付款回执、审批依赖、AI 修复和并行任务。以 E016 复查简单请求能否保持简洁。后续观察用户能否准确预判恢复范围，记录误重试、重复计费风险和找回原操作的路径。

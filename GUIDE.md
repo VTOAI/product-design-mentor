@@ -1,4 +1,4 @@
-# Product Design Mentor V0.7
+# Product Design Mentor V0.8
 
 只在 [product-design-mentor](product-design-mentor/SKILL.md) 维护共用内容。各端使用本地快照，改完后运行同步，避免跨工具的符号链接限制。版本号指技能版本，评分表和设计语言各自独立版本。
 
@@ -15,6 +15,13 @@
 | 自研 Agent | 按宿主配置 | 加载完整技能目录或使用同包内的 portable.md |
 
 先在新会话测试“使用 product-design-mentor，只读分析当前项目的首个关键操作，指出一项有证据的问题和一项未验证判断，不写文件”。若发现同名入口，核对当前项目、用户目录和宿主的选择优先级。
+
+## 设计复杂任务
+
+- 遇到「断线后该不该再点一次」，用[操作中断与恢复](product-design-mentor/references/operation-recovery.md)核对原结果、可复用部分和再次执行的代价。AI 自主恢复还需说明何时停止。
+- 遇到「卡在哪里、为何花了这么久」，用[执行进度与依赖](product-design-mentor/references/execution-progress.md)解释前置关系、等待、重试和费用。若只需改一个图标，直接给视觉建议。
+
+可复制 [V0.8 场景](README.md#v08) 在新会话试用。核对实际读取路径和答复，文件存在只证明已放入对应目录。
 
 ## 自然语言安装
 
