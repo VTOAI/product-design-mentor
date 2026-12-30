@@ -27,7 +27,7 @@ python3 -B tests/compare.py init "$run" \
   --reviewers "评审者类型与设置" --repeat 2
 ```
 
-- 默认用本目录的技能和无技能组比较。另建一批，换一个目录名，给 init 加 `--baseline ../mentor-v0.10/product-design-mentor` 指定已解压的旧版。可用 `--candidate` 指定其他候选目录。`--seed` 只控制题目和位置的抽排，不控制模型生成。
+- 默认用本目录的技能和无技能组比较。另建一批，换一个目录名，给 init 加 `--baseline ../mentor-v0.9/product-design-mentor` 指定已解压的 [V0.9 正式包](https://github.com/VTOAI/product-design-mentor/releases/tag/v0.9) 中的技能目录。可用 `--candidate` 指定其他候选目录。`--seed` 只控制题目和位置的抽排，不控制模型生成。
 - `plan.json` 记录协议、版本、内容摘要、环境与轮数。`suite.json` 存题面和判据。`materials/` 冻结各组技能入口、界面配置和 Markdown 指南，不带本机配置。工具只能复核归档与统计一致性，不能证明宿主实际加载了哪一版，另记选读文件和加载证据。
 - 同一目录不能再次初始化。误操作时保留旧批次和原因，新开批次。不要覆盖首轮失败或删掉不利结果。不同运行的抽排和判据都应留档。
 

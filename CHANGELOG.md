@@ -1,6 +1,8 @@
 # 版本记录
 
-## 0.11 · 待发布
+## 0.11 · 2026-12-31
+
+- [V0.11 正式版](https://github.com/VTOAI/product-design-mentor/releases/tag/v0.11) 包含下方 V0.10 候选阶段的全部改动。V0.9 用户可直接升级。
 
 - 新增[设计质量与决策可靠性](product-design-mentor/references/decision-quality.md)。同一组输入比较分配规则，核对来源、单位、临界精度、资格与时效。把版式、提示、按钮和实际回执放在一起检查。
 - 调整网站首屏、开发交接、设计决策和设计沉淀流程。保留局部请求的简短交付。新增[四个使用场景](README.md#v011)和 [E189–E196](tests/cases.md)。

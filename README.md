@@ -2,9 +2,9 @@
 
 让 Codex、Claude Code、Cursor 等 AI 编程助手根据开发需求设计网站与 Web 应用。从一句想法到页面结构、视觉方向、交互原型和前端验收，也能评审和改进已有产品。
 
-**[稳定版 V0.9](https://github.com/VTOAI/product-design-mentor/releases/tag/v0.9)** · [下载 ZIP](https://github.com/VTOAI/product-design-mentor/releases/download/v0.9/product-design-mentor-v0.9.zip) · [快速开始](#start) · [稳定版特性](#highlights) · [140 个场景与提示词](#scenarios) · [设计沉淀](#design-learning) · [MIT](LICENSE)
+**[稳定版 V0.11](https://github.com/VTOAI/product-design-mentor/releases/tag/v0.11)** · [下载 ZIP](https://github.com/VTOAI/product-design-mentor/releases/download/v0.11/product-design-mentor-v0.11.zip) · [快速开始](#start) · [稳定版特性](#highlights) · [140 个场景与提示词](#scenarios) · [设计沉淀](#design-learning) · [MIT](LICENSE)
 
-**源码 V0.11 · 待发布**　新增[设计质量与决策可靠性](#v011)和[长期对照评测](tests/COMPARISON.md)。沿用 V0.10 的网站设计能力，从[开发需求](#websites)出发，按目标选读[品牌与消费](#consumer)、[场景选购](#shopping)、[编辑阅读](#editorial-reading)、[创意交互](#creative-experience)、[图片社区](#visual-discovery)、[学习体验](#learning-experience)或[公共服务](#public-services)。工作类应用还可选读[实时监控](#v010)、[工作流编排](#workflows)、[结构化数据](#tables)和[资源调度](#planning)。可在新会话中附上[当前源码的单文件版](portable.md)试用。上方稳定版下载仍为 V0.9。
+**V0.11 · 设计质量与决策可靠性**　用同一个例子核对首屏、操作条件和结果反馈。试试[四个新场景](#v011)，或查看[长期对照评测](tests/COMPARISON.md)。
 
 > **同一家书店，做推荐、卖书、办活动，首页应该一样吗？**
 >
@@ -38,7 +38,7 @@
 <a id="upgrade"></a>
 ### 更新已有版本
 
-从 V0.8 或更早版本升级时，把下面的指令发给需要更新的 Agent。只想查版本时，直接说「检查 product-design-mentor 的本机版本与最新稳定版，不要更新」。
+从 V0.9 或更早版本升级时，把下面的指令发给需要更新的 Agent。只想查版本时，直接说「检查 product-design-mentor 的本机版本与最新稳定版，不要更新」。
 
 ```text
 请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/UPDATE.md 将当前 Agent 的 product-design-mentor 更新到最新稳定版。
@@ -62,19 +62,28 @@ $product-design-mentor 请先说明实际加载的技能版本，再只读评审
 <a id="portable"></a>
 ### 免安装试用
 
-下载 [V0.9 单文件版 portable.md](https://github.com/VTOAI/product-design-mentor/blob/v0.9/portable.md)，或从正式版 ZIP 中取出同名文件。在新会话中附上文件，再发送下面的任务。已有安装保持不变。
+下载 [V0.11 单文件版 portable.md](https://github.com/VTOAI/product-design-mentor/blob/v0.11/portable.md)，或从正式版 ZIP 中取出同名文件。在新会话中附上文件，再发送下面的任务。已有安装保持不变。
 
 ```text
-请按附件中的 Product Design Mentor V0.9 做一次只读评审。
+请按附件中的 Product Design Mentor V0.11 做一次只读评审。
 用户在 AI 编辑器里手改了开头，助手随后返回一篇基于旧稿的全文。
 现在页面只有「替换全文」。请给出最值得先改的一处、按钮文案和验收步骤。
 只依据以上描述，标出还需核实的产品能力，不安装、不写文件。
 ```
 
 <a id="highlights"></a>
-## V0.9 新增了什么
+## V0.11 新增了什么
 
-V0.9 新增 [31 个场景](#v09)和 4 份设计指南。你可以从下面的问题进入对应的提示词，或打开指南查看判断依据。
+从 V0.9 升级后，可以使用 V0.10 候选阶段积累的网站和应用设计指南，以及 V0.11 的决策复核与评测工具。完整版本共有 140 个使用场景、196 道行为回归题。
+
+- **按开发需求设计网站。** 从访客目标推导首屏、视觉和手机布局。可从[品牌叙事](#consumer)、[电商选购](#shopping)、[编辑阅读](#editorial-reading)、[创意交互](#creative-experience)、[图片社区](#visual-discovery)、[学习体验](#learning-experience)或[公共服务](#public-services)进入。
+- **处理复杂应用。** [实时监控](#v010)、[工作流编排](#workflows)、[结构化数据](#tables)和[资源调度](#planning)各有专项指南和可直接使用的提示词。
+- **检查关键决定。** [设计质量与决策可靠性](product-design-mentor/references/decision-quality.md)说明如何处理规则分歧、数量与单位、精度边界、资格与截止时间。一个例子是活动还剩 6 个名额，报名却已截止。首屏、按钮和提交结果都应体现这一限制。
+- **复查改版效果。** [离线评测工具](tests/COMPARISON.md)支持和无技能或指定旧版分别比较，保留每轮原答卷、交叉盲评和分歧记录。
+
+### 继续使用 V0.9 的协作与交付能力
+
+原有的 [31 个场景](#v09)和 4 份设计指南继续适用。
 
 | 用户遇到的问题 | 设计时要核对什么 |
 | --- | --- |
@@ -1458,7 +1467,7 @@ AI 推荐了一条证据，能否据此确认整项要求？
 <a id="manual-install"></a>
 ## 手动安装
 
-1. 下载正式附件 [product-design-mentor-v0.9.zip](https://github.com/VTOAI/product-design-mentor/releases/download/v0.9/product-design-mentor-v0.9.zip)，解压后进入 `mentor-v0.9/`。如需校验文件，请将 ZIP 的 SHA-256 与 [V0.9 发布说明](https://github.com/VTOAI/product-design-mentor/releases/tag/v0.9)中的值比对。使用 Git 克隆时，请先核对仓库根目录的 `VERSION`，`sync.py` 会安装该份源码。
+1. 下载正式附件 [product-design-mentor-v0.11.zip](https://github.com/VTOAI/product-design-mentor/releases/download/v0.11/product-design-mentor-v0.11.zip)，解压后进入 `mentor-v0.11/`。如需校验文件，请将 ZIP 的 SHA-256 与 [V0.11 发布说明](https://github.com/VTOAI/product-design-mentor/releases/tag/v0.11)中的值比对。使用 Git 克隆时，请先核对仓库根目录的 `VERSION`，`sync.py` 会安装该份源码。
 2. 选择要安装的宿主并预览路径。以下示例只处理 Codex。
 
    ```sh
