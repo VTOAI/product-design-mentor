@@ -17,6 +17,12 @@ import update
 ROOT = sync.SOURCE.parent
 V08_GUIDES = ('operation-recovery','execution-progress')
 V09_GUIDES = ('collaborative-editing','editor-workspace','developer-tools','ai-collaboration')
+V010_GUIDES = (
+    'website-design','shopping-and-configuration','editorial-reading',
+    'creative-experience','visual-discovery','learning-experience','public-services',
+    'monitoring','workflow-design','structured-data','planning-and-scheduling',
+)
+V011_GUIDES = ('decision-quality',)
 RETROSPECTIVE_REFS = ('product-analysis','retrospective','CASE_OBSERVATION','DESIGN_DECISION')
 
 
@@ -36,7 +42,11 @@ class Maintenance(unittest.TestCase):
         self.simulate_old_install(('codex','claude'))
 
     def simulate_old_install(self, agents, version='0.2'):
-        missing = V09_GUIDES
+        missing = V011_GUIDES
+        if version in ('0.2','0.7','0.8','0.9'):
+            missing += V010_GUIDES
+        if version in ('0.2','0.7','0.8'):
+            missing += V09_GUIDES
         if version in ('0.2','0.7'):
             missing += V08_GUIDES
         if version == '0.2':
@@ -46,7 +56,7 @@ class Maintenance(unittest.TestCase):
             target = self.home/('.agents' if agent=='shared' else '.'+agent)/'skills'/sync.NAME
             core = target/'SKILL.md'
             core.write_text(core.read_text().replace('V'+update.VERSION,'V'+version))
-            if version == '0.8':
+            if version in ('0.8','0.9','0.10'):
                 # Make the old contents distinct so a partial update cannot pass.
                 for name in (*V08_GUIDES,*RETROSPECTIVE_REFS,'delivery-acceptance','search-navigation'):
                     (target/'references'/(name+'.md')).write_text(f'# {name} V{version}\n')
@@ -73,6 +83,18 @@ class Maintenance(unittest.TestCase):
     def test_upgrade_from_v08_and_restore(self):
         self.cli('all','--apply',script='sync.py')
         self.simulate_old_install(sync.ROOTS,version='0.8')
+        self.check_all_hosts_cycle()
+
+    def test_upgrade_from_v09_and_restore(self):
+        self.assertGreater(update.number('0.10'),update.number('0.9'))
+        self.cli('all','--apply',script='sync.py')
+        self.simulate_old_install(sync.ROOTS,version='0.9')
+        self.check_all_hosts_cycle()
+
+    def test_upgrade_from_v010_and_restore(self):
+        self.assertGreater(update.number(update.VERSION),update.number('0.10'))
+        self.cli('all','--apply',script='sync.py')
+        self.simulate_old_install(sync.ROOTS,version='0.10')
         self.check_all_hosts_cycle()
 
     def check_all_hosts_cycle(self):
@@ -186,8 +208,13 @@ class Maintenance(unittest.TestCase):
         data = (self.home/name).read_bytes()
         self.assertEqual((staging/'portable.md').read_bytes(), (ROOT/'portable.md').read_bytes())
         with zipfile.ZipFile(self.home/name) as archive:
-            for filename in ('portable.md','tests/cases.md'):
-                self.assertEqual(archive.read(f'mentor-v{update.VERSION}/'+filename),(ROOT/filename).read_bytes())
+            prefix = f'mentor-v{update.VERSION}/'
+            tests = ('tests/cases.md','tests/compare.py','tests/benchmark.json',
+                     'tests/COMPARISON.md','tests/test_compare.py')
+            self.assertCountEqual([p for p in archive.namelist() if p.startswith(prefix+'tests/')],
+                                  [prefix+filename for filename in tests])
+            for filename in ('portable.md',*tests):
+                self.assertEqual(archive.read(prefix+filename),(ROOT/filename).read_bytes())
         asset = dict(name=name,digest='sha256:'+hashlib.sha256(data).hexdigest())
         with patch.object(update,'fetch',return_value=data):
             files = update.release_files(dict(assets=[asset]),update.VERSION)
@@ -204,7 +231,7 @@ class Maintenance(unittest.TestCase):
         core = (sync.SOURCE/'SKILL.md').read_text()
         portable = (ROOT/'portable.md').read_text()
         refs = {f.name:f for f in (sync.SOURCE/'references').glob('*.md')}
-        required = (*V08_GUIDES,*V09_GUIDES,*RETROSPECTIVE_REFS)
+        required = (*V08_GUIDES,*V09_GUIDES,*V010_GUIDES,*V011_GUIDES,*RETROSPECTIVE_REFS)
         self.assertTrue({name+'.md' for name in required} <= refs.keys())
         links = re.findall(r'\]\(references/([^)]+)\)',core)
         self.assertEqual(set(links),set(refs))
@@ -217,7 +244,19 @@ class Maintenance(unittest.TestCase):
             self.assertTrue(content)
             self.assertIn(f'## 附录 {filename}\n\n{content}',portable)
 
+    def test_scenario_index(self):
+        readme = (ROOT/'README.md').read_text()
+        ids = re.findall(r'<a id="([^"]+)"></a>',readme)
+        self.assertEqual(len(ids),len(set(ids)))
+        index = readme.split('<a id="scenarios">',1)[1].split('<a id="review">',1)[0]
+        targets = re.findall(r'\]\(#([^)]+)\)',index)
+        self.assertEqual(len(targets),len(set(targets)))
+        self.assertEqual(len(targets),140)
+        self.assertTrue(set(targets) <= set(ids))
+        self.assertEqual(re.findall(r'^(?:### |\*\*)(\d+) ',readme,re.M),
+                         [f'{i:02}' for i in range(1,len(targets)+1)])
+
     def test_cases(self):
         cases = (ROOT/'tests/cases.md').read_text()
         self.assertEqual(re.findall(r'^\| (E\d+) \|(?: [^|\n]+ \|){3}$',cases,re.M),
-                         [f'E{i:03}' for i in range(1,62)])
+                         [f'E{i:03}' for i in range(1,197)])

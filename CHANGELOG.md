@@ -1,5 +1,38 @@
 # 版本记录
 
+## 0.11 · 待发布
+
+- 新增[设计质量与决策可靠性](product-design-mentor/references/decision-quality.md)。同一组输入比较分配规则，核对来源、单位、临界精度、资格与时效。把版式、提示、按钮和实际回执放在一起检查。
+- 调整网站首屏、开发交接、设计决策和设计沉淀流程。保留局部请求的简短交付。新增[四个使用场景](README.md#v011)和 [E189–E196](tests/cases.md)。
+- 提供[长期对照评测工具](tests/COMPARISON.md)。可对照无技能或指定旧版，保存评测材料，分轮收集答案，交换盲评顺序，区分两位评审的一致选择、持平、未知与分歧。离线工具随完整包提供，真实答卷与评测记录不进入发布包。
+
+## 0.10 · 本地候选，内容并入 0.11
+
+- 新增[公共服务、可读性与无障碍](product-design-mentor/references/public-services.md)。从是否适用、需要什么、哪里求助，走到填写、改答与回执。区分始终可见的后果、原地帮助和离页操作。补充[四个场景](README.md#public-services)和 [E183–E188](tests/cases.md)。
+
+- 新增[课程、练习与学习激励](product-design-mentor/references/learning-experience.md)。按要学会的动作安排示例、练习与复查。分开呈现学习计划、参与、独立表现和正式结果。补充[四个场景](README.md#learning-experience)和 [E177–E182](tests/cases.md)。
+
+- 新增[图片探索、作品集与内容社区](product-design-mentor/references/visual-discovery.md)。区分浏览顺序与作品叙事、单图与原项目、创作者与整理者。让人能沿来路返回，知道收藏和公开各自影响什么。补充[四个场景](README.md#visual-discovery)和 [E171–E176](tests/cases.md)。
+
+- 新增[创意网站与沉浸式交互](product-design-mentor/references/creative-experience.md)。把视觉特征落实为可操作的体验，分别设计发现、操控、脱困与退出。按目的保留直达路径。补充[四个场景](README.md#creative-experience)和 [E165–E170](tests/cases.md)。
+
+- 新增[内容网站与编辑排版](product-design-mentor/references/editorial-reading.md)。用图题关系、体裁和署名组织选文。长文试排要能从证据回到原句，查阅页让人直接得到答案。补充[四个场景](README.md#editorial-reading)和 [E159–E164](tests/cases.md)。
+
+- 新增[电商场景与组合选购](product-design-mentor/references/shopping-and-configuration.md)，覆盖生活方式表达、图片选品、规格交集、个性化预览、套装与单卖、复用已有物品、包装换算和配置联动。补充[八个场景](README.md#shopping)和 [E143–E158](tests/cases.md)。
+
+- 扩展[网站设计指南](product-design-mentor/references/website-design.md)的品牌视觉、内容叙事与消费决策。补充主张与证据、信任范围、条件变化后的可用性、费用比较与有效转化验证。新增[八个场景](README.md#consumer)和 [E127–E142](tests/cases.md)。
+
+- 新增[按需求设计网站](product-design-mentor/references/website-design.md)。从访客目标和访问入口推导页面结构、主操作、视觉语言、手机布局与前端验收。更新技能入口、需求简报、产品拆解和设计沉淀流程，补充[八个网站场景](README.md#websites)与 [E115–E126](tests/cases.md)。
+
+- 新增[任务规划与资源调度](product-design-mentor/references/planning-and-scheduling.md)，覆盖任务分解、里程碑、甘特图、关键路径、时段与资源冲突、改期联动及多 Agent 交接。补充[十个排期场景](README.md#planning)和 [E101–E114](tests/cases.md)。
+
+- 新增[结构化数据与多视图](product-design-mentor/references/structured-data.md)，从一行代表什么到关联解除、历史取值、跨视图编辑、矩形粘贴和低代码按钮的目标。补充[十个表格场景](README.md#tables)和 [E087–E100](tests/cases.md)。
+
+- 新增[工作流编排与配置](product-design-mentor/references/workflow-design.md)，覆盖列表与画布、条件设置、字段映射、分支与汇合、循环次数、试跑影响和版本生效。补充[十个工作流场景](README.md#workflows)和 [E074–E086](tests/cases.md)。
+
+- 新增[数据可视化与实时监控](product-design-mentor/references/monitoring.md)。高密度看板分开优先处理和稳定对照，图表在缩放、联动与换屏后交代实际时段、统计粒度和比较基准。回看与交班时区分画面更新、数据收齐、告警结束和实际恢复。
+- 新增[十个使用场景](README.md#v010)和 [E062–E073](tests/cases.md)。保留原有的看板明细核对入口，补充从 V0.9 升级与回滚的脚本测试。
+
 ## 0.9 · 2026-12-30
 
 - 新增[AI 上下文与人机协作](product-design-mentor/references/ai-collaboration.md)。从选资料和核对引用，到中途改计划、查看工具进度、接管与交还，再到沿用手改稿和局部撤销。新增[八个 AI 原生产品场景](README.md#ai-sources)和 E053–E061。
