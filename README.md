@@ -2,7 +2,7 @@
 
 让 Codex、Claude Code、Cursor 等 AI 编程助手从用户任务出发，评审真实页面、比较交互方案，并把设计决策写成开发任务和可验证的验收标准。
 
-**[主分支 V0.9](#highlights)** · [最新稳定版](https://github.com/VTOAI/product-design-mentor/releases/latest) · [试用与安装](#start) · [52 个场景与提示词](#scenarios) · [设计沉淀](#design-learning) · [MIT](LICENSE)
+**[稳定版 V0.9](https://github.com/VTOAI/product-design-mentor/releases/tag/v0.9)** · [下载 ZIP](https://github.com/VTOAI/product-design-mentor/releases/download/v0.9/product-design-mentor-v0.9.zip) · [快速开始](#start) · [新版特性](#highlights) · [52 个场景与提示词](#scenarios) · [设计沉淀](#design-learning) · [MIT](LICENSE)
 
 > **注册邮件请求超时，界面该直接显示「重新发送」吗？**
 >
@@ -13,9 +13,47 @@
 <a id="start"></a>
 ## 快速开始
 
-### 免安装试用 V0.9
+[首次安装](#install) · [更新已有版本](#upgrade) · [验证与调用](#verify) · [免安装试用](#portable) · [手动安装](#manual-install)
 
-下载主分支的 [portable.md](portable.md)，在新会话里附上这个文件，再发送下面的任务。这样可以保留已有的 Skill 安装。
+<a id="install"></a>
+### 首次安装
+
+把下面这句话发给能联网、运行命令并写入本机文件的 Agent。它会根据[安装指南](INSTALL.md)获取 [GitHub 最新稳定版](https://github.com/VTOAI/product-design-mentor/releases/latest)。安装需要 Git 和 Python 3.9+，同步工具只用 Python 标准库。
+
+```text
+请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/INSTALL.md 安装 product-design-mentor 到当前 Agent 的个人技能目录，验证安装并告诉我如何调用。
+```
+
+可将「当前 Agent」换成 Codex、Claude Code、Cursor、OpenClaw、Hermes、DeepSeek Harness 或 ZCode，也可指定多个目标。
+
+<a id="upgrade"></a>
+### 更新已有版本
+
+从 V0.8 或更早版本升级时，把下面的指令发给需要更新的 Agent。只想查版本时，直接说「检查 product-design-mentor 的本机版本与最新稳定版，不要更新」。
+
+```text
+请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/UPDATE.md 将当前 Agent 的 product-design-mentor 更新到最新稳定版。
+先预演并核对安装路径，保留本机配置。遇到本地修改时停止，不要覆盖。
+完成后告诉我更新前后的版本、备份位置和验证结果。
+```
+
+<a id="verify"></a>
+### 验证与调用
+
+安装或更新后，在新会话里确认实际加载的版本。下面是 Codex 的调用示例。Claude Code 用户可把开头换成 `/product-design-mentor`，其他宿主可以直接点名。
+
+```text
+$product-design-mentor 请先说明实际加载的技能版本，再只读评审当前项目的新用户首次使用流程。
+如果无法确认版本，请说明原因。
+按影响排序，给出有证据的问题、修改建议和验收步骤。不要写文件。
+```
+
+[使用指南](GUIDE.md) · [更新与回滚](UPDATE.md) · [版本记录](CHANGELOG.md)
+
+<a id="portable"></a>
+### 免安装试用
+
+下载 [V0.9 单文件版 portable.md](https://github.com/VTOAI/product-design-mentor/blob/v0.9/portable.md)，或从正式版 ZIP 中取出同名文件。在新会话中附上文件，再发送下面的任务。已有安装保持不变。
 
 ```text
 请按附件中的 Product Design Mentor V0.9 做一次只读评审。
@@ -24,29 +62,10 @@
 只依据以上描述，标出还需核实的产品能力，不安装、不写文件。
 ```
 
-### 用一句话安装稳定版
-
-把下面这句话发给能联网、运行命令并写入本机文件的 Agent。安装需要 Git 和 Python 3.9+，同步工具只用 Python 标准库。
-
-```text
-请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/INSTALL.md 安装 product-design-mentor 到当前 Agent 的个人技能目录，验证安装并告诉我如何调用。
-```
-
-[安装指南](INSTALL.md)从 [GitHub 最新稳定版](https://github.com/VTOAI/product-design-mentor/releases/latest)获取技能。若发布页显示 V0.8，安装的就是 V0.8。想用主分支的新场景，可以先试用上面的单文件版。
-
-支持指定 Codex、Claude Code、Cursor、OpenClaw、Hermes、DeepSeek Harness 和 ZCode。安装后新开会话，确认加载的技能和版本。Codex 用 `$product-design-mentor`，Claude Code 用 `/product-design-mentor`，其他宿主可直接点名。
-
-```text
-$product-design-mentor 只读评审当前项目的新用户首次使用流程。
-按影响排序，给出有证据的问题、修改建议和验收步骤。不要写文件。
-```
-
-[手动安装](#manual-install) · [使用指南](GUIDE.md) · [更新与回滚](UPDATE.md) · [版本记录](CHANGELOG.md)
-
 <a id="highlights"></a>
 ## V0.9 新增了什么
 
-主分支新增 [31 个场景](#v09)，从多端编辑一直到 AI 助手交还任务。下面四份指南可以按问题单独使用。
+V0.9 新增 [31 个场景](#v09)和 4 份设计指南。你可以从下面的问题进入对应的提示词，或打开指南查看判断依据。
 
 | 用户遇到的问题 | 设计时要核对什么 |
 | --- | --- |
@@ -661,7 +680,7 @@ AI 推荐了一条证据，能否据此确认整项要求？
 <a id="manual-install"></a>
 ## 手动安装
 
-1. 从 [Releases](https://github.com/VTOAI/product-design-mentor/releases/latest) 下载 `product-design-mentor-v<版本号>.zip`，解压并进入 `mentor-v<版本号>`。如果使用 Git 克隆，请先核对仓库根目录的 `VERSION`。`sync.py` 使用当前目录里的源码版本。
+1. 下载正式附件 [product-design-mentor-v0.9.zip](https://github.com/VTOAI/product-design-mentor/releases/download/v0.9/product-design-mentor-v0.9.zip)，解压后进入 `mentor-v0.9/`。如需校验文件，请将 ZIP 的 SHA-256 与 [V0.9 发布说明](https://github.com/VTOAI/product-design-mentor/releases/tag/v0.9)中的值比对。使用 Git 克隆时，请先核对仓库根目录的 `VERSION`，`sync.py` 会安装该份源码。
 2. 选择要安装的宿主并预览路径。以下示例只处理 Codex。
 
    ```sh
@@ -677,7 +696,7 @@ AI 推荐了一条证据，能否据此确认整项要求？
 
 `current` 表示目标文件和所选源码一致。请新开会话检查宿主能否识别并加载技能。不同宿主的路径与调用方式见[使用指南](GUIDE.md)。
 
-可将 `codex` 换成 `claude`、`cursor`、`openclaw`、`hermes`、`dsh` 或 `zcode`，也可用空格分隔多个目标。V0.8 起可用 `shared` 单独处理共享目录，`all` 会处理七端及共享目录。仅安装一端时请直接指定该端。
+可将 `codex` 换成 `claude`、`cursor`、`openclaw`、`hermes`、`dsh` 或 `zcode`，也可用空格分隔多个目标。`shared` 单独处理共享目录，`sync.py all` 会处理七端及共享目录。仅安装一端时请直接指定该端。
 
 支持原生 Skill 的宿主可以加载 [SKILL.md](product-design-mentor/SKILL.md) 所在的整个目录。自研 Agent 可使用 [portable.md](portable.md)。阅读指南和模板无需个人课程仓库或 API 密钥。
 
