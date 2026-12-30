@@ -16,6 +16,8 @@ import update
 
 ROOT = sync.SOURCE.parent
 V08_GUIDES = ('operation-recovery','execution-progress')
+V09_GUIDES = ('collaborative-editing','editor-workspace','developer-tools','ai-collaboration')
+RETROSPECTIVE_REFS = ('product-analysis','retrospective','CASE_OBSERVATION','DESIGN_DECISION')
 
 
 class Maintenance(unittest.TestCase):
@@ -34,7 +36,9 @@ class Maintenance(unittest.TestCase):
         self.simulate_old_install(('codex','claude'))
 
     def simulate_old_install(self, agents, version='0.2'):
-        missing = V08_GUIDES
+        missing = V09_GUIDES
+        if version in ('0.2','0.7'):
+            missing += V08_GUIDES
         if version == '0.2':
             missing += ('maintenance','retrospective','product-analysis','delivery-acceptance',
                         'workspace-design','search-navigation')
@@ -42,6 +46,10 @@ class Maintenance(unittest.TestCase):
             target = self.home/('.agents' if agent=='shared' else '.'+agent)/'skills'/sync.NAME
             core = target/'SKILL.md'
             core.write_text(core.read_text().replace('V'+update.VERSION,'V'+version))
+            if version == '0.8':
+                # Make the old contents distinct so a partial update cannot pass.
+                for name in (*V08_GUIDES,*RETROSPECTIVE_REFS,'delivery-acceptance','search-navigation'):
+                    (target/'references'/(name+'.md')).write_text(f'# {name} V{version}\n')
             for name in missing:
                 (target/'references'/(name+'.md')).unlink(missing_ok=True)
             stamp = self.state/(agent+'.json')
@@ -60,14 +68,27 @@ class Maintenance(unittest.TestCase):
         self.cli(*extra,'--apply',script='sync.py')
         self.assertEqual(self.cli(*extra,script='sync.py').count('current'),6)
         self.simulate_old_install(extra,version='0.7')
+        self.check_all_hosts_cycle()
+
+    def test_upgrade_from_v08_and_restore(self):
+        self.cli('all','--apply',script='sync.py')
+        self.simulate_old_install(sync.ROOTS,version='0.8')
+        self.check_all_hosts_cycle()
+
+    def check_all_hosts_cycle(self):
         targets = [self.home/('.agents' if a=='shared' else '.'+a)/'skills'/sync.NAME for a in sync.ROOTS]
         before = [sync.scan(p) for p in targets]
+        self.cli('update','all','--local')
+        self.assertEqual(before,[sync.scan(p) for p in targets])
         self.cli('update','all','--local','--apply')
-        for path in targets:
-            self.assertEqual(update.version(sync.scan(path)),update.VERSION)
-            for guide in V08_GUIDES:
-                ref = 'references/'+guide+'.md'
-                self.assertEqual((path/ref).read_bytes(),(sync.SOURCE/ref).read_bytes())
+        source = sync.scan(sync.SOURCE)
+        for agent,path,old in zip(sync.ROOTS,targets,before):
+            expected = source.copy()
+            if agent not in ('codex','shared'):
+                del expected['agents/openai.yaml']
+            if agent == 'codex':
+                expected['references/local-root.txt'] = old['references/local-root.txt']
+            self.assertEqual(sync.scan(path),expected,agent)
         self.cli('rollback','all','--apply')
         self.assertEqual(before,[sync.scan(p) for p in targets])
 
@@ -182,16 +203,21 @@ class Maintenance(unittest.TestCase):
     def test_on_demand_guides(self):
         core = (sync.SOURCE/'SKILL.md').read_text()
         portable = (ROOT/'portable.md').read_text()
-        for guide in V08_GUIDES:
-            filename = guide+'.md'
-            self.assertIn(f'](references/{filename})',core)
-            self.assertIn(f'（附录 {filename}）',portable)
-            self.assertEqual(portable.count(f'## 附录 {filename}\n'),1)
-            content = (sync.SOURCE/'references'/filename).read_text().strip()
+        refs = {f.name:f for f in (sync.SOURCE/'references').glob('*.md')}
+        required = (*V08_GUIDES,*V09_GUIDES,*RETROSPECTIVE_REFS)
+        self.assertTrue({name+'.md' for name in required} <= refs.keys())
+        links = re.findall(r'\]\(references/([^)]+)\)',core)
+        self.assertEqual(set(links),set(refs))
+        intro = portable.split('## 附录 ',1)[0]
+        self.assertCountEqual(re.findall(r'（附录 ([^）]+)）',intro),links)
+        self.assertNotIn('](references/',portable)
+        self.assertCountEqual(re.findall(r'^## 附录 (.+)$',portable,re.M),refs.keys())
+        for filename,path in refs.items():
+            content = path.read_text().strip()
             self.assertTrue(content)
             self.assertIn(f'## 附录 {filename}\n\n{content}',portable)
 
     def test_cases(self):
         cases = (ROOT/'tests/cases.md').read_text()
         self.assertEqual(re.findall(r'^\| (E\d+) \|(?: [^|\n]+ \|){3}$',cases,re.M),
-                         [f'E{i:03}' for i in range(1,23)])
+                         [f'E{i:03}' for i in range(1,62)])

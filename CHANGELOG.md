@@ -1,5 +1,18 @@
 # 版本记录
 
+## 0.9 · 2026-12-30
+
+- 新增[AI 上下文与人机协作](product-design-mentor/references/ai-collaboration.md)。从选资料和核对引用，到中途改计划、查看工具进度、接管与交还，再到沿用手改稿和局部撤销。新增[八个 AI 原生产品场景](README.md#ai-sources)和 E053–E061。
+- 新增[变更审查与发布排障](product-design-mentor/references/developer-tools.md)，从变更范围、个人进度和合并条件追到部署实例、流量、请求日志与回滚后的发布行为。补充[七个开发者工具场景](README.md#change-range)及 E046–E052。
+- 将[设计沉淀](README.md#design-learning)确立为长期迭代机制。项目实践和外部学习共用决策记录，遇到反证可收窄或撤回原判断。补充安装版交接、独立迁移验证和回归案例 E042–E045。
+- 新增[编辑器与工作区布局](product-design-mentor/references/editor-workspace.md)，覆盖多选改属性、键盘焦点、临时面板和从速览进入编辑。协作指南补充共享引用、建议采纳、结构锁与跟随退出。新增[六个使用场景](README.md#selection-edit)和回归案例 E036–E041。
+- 新增[从外部成熟网站迭代 Skill](README.md#external-learning)的方式，与项目实战并行。补充来源核对、跨场景迁移、反例、旧版对照和回归案例 E029–E031。
+- 补充[队列暂缓与报表明细](product-design-mentor/references/workspace-design.md)、共享列表和导出覆盖。区分个人与团队可见范围、固定名单与历史快照、批次归属与事件日期、完整摘要与截断明细。新增[四个使用场景](README.md#queue-scope)和回归案例 E032–E035。
+- 新增[协作编辑与草稿保护](product-design-mentor/references/collaborative-editing.md)。区分保存原件和创建恢复副本，覆盖离线冲突、跨窗口重复恢复与确认期间的版本变化。
+- [交付与验收设计](product-design-mentor/references/delivery-acceptance.md)补充清单遗漏和当前可用性。[操作中断与恢复](product-design-mentor/references/operation-recovery.md)补充部分恢复后的反馈、未处理项和救援副本。
+- [执行进度与依赖](product-design-mentor/references/execution-progress.md)补充版本归属和估算复核。[搜索与导航](product-design-mentor/references/search-navigation.md)补充跨页引用、权限变化及返回编辑。
+- 新增 E023–E028 六个脱敏回归案例。升级与回滚检查覆盖 V0.8 各端副本，便携版检查覆盖全部附录。
+
 ## 0.8 · 2026-12-30
 
 - 新增[操作中断与恢复](product-design-mentor/references/operation-recovery.md)。区分查回执、继续原操作和重新发起，覆盖部分生效、并发防重、复用中间成果和 AI 自主恢复的授权边界。
