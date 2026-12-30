@@ -1,95 +1,78 @@
 # Product Design Mentor
 
-让 AI 编程助手从用户任务出发，评审真实页面、对比交互方案，并把设计决策整理成开发说明和可验证的验收标准。默认只读评审，制作原型和修改前端代码分别授权。
+让 Codex、Claude Code、Cursor 等 AI 编程助手从用户任务出发，评审真实页面、比较交互方案，并把设计决策写成开发任务和可验证的验收标准。
 
-**源码版本 V0.9** · [已发布版本](https://github.com/VTOAI/product-design-mentor/releases/latest) · 中文教学 · Python 3.9+ 同步工具 · 仅使用标准库
+**[主分支 V0.9](#highlights)** · [最新稳定版](https://github.com/VTOAI/product-design-mentor/releases/latest) · [试用与安装](#start) · [52 个场景与提示词](#scenarios) · [设计沉淀](#design-learning) · [MIT](LICENSE)
 
-**手机和电脑都改了同一份草稿，重开后该保留哪份？** V0.9 新增[协作编辑与草稿保护](product-design-mentor/references/collaborative-editing.md)。编辑冲突时保护双方修改，删除时核对用户真正看过的版本。还可以用它评审导出遗漏、服务可用性、费用归属和长文引用。
+> **注册邮件请求超时，界面该直接显示「重新发送」吗？**
+>
+> 没收到回执时，邮件可能已经发出。先告诉用户「暂时无法确认邮件是否已发送」。如果服务端支持查询，就提供「核实发送状态」。验收时分别模拟已发送、明确未发送和仍然未知三种结果，检查每种情况下用户能做什么。
 
-**打开字号菜单，刚选中的字去哪了？** 用[编辑器与工作区布局](product-design-mentor/references/editor-workspace.md)分析选区、按键和面板的关系。[六个编辑与协作场景](#selection-edit)还涵盖共享引用、布局锁和跟随讲解后的返回。
+[查看完整评审示例](#review-example)，从两段界面描述到问题优先级、修改建议和验收步骤。Skill 默认只读评审，制作独立原型和修改项目代码需要分别授权。
 
-**构建全绿，为什么用户还在报错？** 用[变更审查与发布排障](product-design-mentor/references/developer-tools.md)设计开发者工具，从审过的版本、检查结果一路追到实际处理请求的部署。[七个场景](#change-range)覆盖复审、上线、日志定位与回滚。
+<a id="start"></a>
+## 快速开始
 
-**助手还在用旧资料，我手改的版本会被覆盖吗？** 用[AI 上下文与人机协作](product-design-mentor/references/ai-collaboration.md)设计输入与追问、来源核对、工具调用反馈和人工接管。[八个场景](#ai-sources)从第一次提问走到共同改稿与撤销。
+### 免安装试用 V0.9
 
-**推荐从这三个场景开始** · [真实页面评审](#review) · [已有项目 UI/UX 改版](#redesign) · [开发交接与前端验收](#handoff)
+下载主分支的 [portable.md](portable.md)，在新会话里附上这个文件，再发送下面的任务。这样可以保留已有的 Skill 安装。
 
-[设计沉淀 · 长期迭代](#design-learning) · [V0.9 新增 31 个场景与提示词](#v09) · [全部 52 个场景](#scenarios) · [手动安装](#manual-install)
+```text
+请按附件中的 Product Design Mentor V0.9 做一次只读评审。
+用户在 AI 编辑器里手改了开头，助手随后返回一篇基于旧稿的全文。
+现在页面只有「替换全文」。请给出最值得先改的一处、按钮文案和验收步骤。
+只依据以上描述，标出还需核实的产品能力，不安装、不写文件。
+```
 
-## 用一句话安装
+### 用一句话安装稳定版
 
-把这句话发给可以联网并操作本机文件的 Agent。适用于 Codex、Claude Code、Cursor、OpenClaw、Hermes、DeepSeek Harness 和 ZCode。
+把下面这句话发给能联网、运行命令并写入本机文件的 Agent。安装需要 Git 和 Python 3.9+，同步工具只用 Python 标准库。
 
 ```text
 请按 https://raw.githubusercontent.com/VTOAI/product-design-mentor/main/INSTALL.md 安装 product-design-mentor 到当前 Agent 的个人技能目录，验证安装并告诉我如何调用。
 ```
 
-也可以把“当前 Agent”换成“Codex 和 Claude Code”等明确目标。安装前可查看[安装指南](INSTALL.md)，安装目标为最新稳定发布版。
+[安装指南](INSTALL.md)从 [GitHub 最新稳定版](https://github.com/VTOAI/product-design-mentor/releases/latest)获取技能。若发布页显示 V0.8，安装的就是 V0.8。想用主分支的新场景，可以先试用上面的单文件版。
 
-[自然语言更新与回滚](UPDATE.md) · [版本记录](CHANGELOG.md) · [路线](ROADMAP.md) · [回归场景](tests/cases.md)
-
-从[产品拆解](product-design-mentor/references/product-analysis.md)到[设计沉淀](product-design-mentor/references/retrospective.md)，可直接说“拆解次日核对任务的流程，指出何时容易误重试，最后给一条待验证的设计原则”。
-
-V0.4 新增「设计关键操作」通用方法，覆盖目标与预期、主操作与替代路径、权限与例外、最小必要范围、结果反馈与验证条件。它适用于支付恢复、权限分享、偏好设置等不同产品的关键流程，简单文案和视觉调整保持直接交付。
-
-V0.5.1 将证据来源与核验状态分开，并补充仅有设计材料时的交接流程。评审按用户决定、证据等级、用户后果、推荐方案和验证方法组织。设计与实现交接增加能力映射，明确原型模拟、设计建议、已经实现和实际验证的边界，防止把演示机制当成真实产品能力。
-
-<a id="manual-install"></a>
-## 手动安装
-
-下载 Release 中的便携包并解压，进入 `mentor-v<版本号>` 目录。使用 Git 克隆时，直接进入仓库根目录。
-
-先预览安装位置，再写入需要的 Agent。以下示例只安装 Codex 和 Claude Code。
-
-```sh
-python3 sync.py codex claude
-python3 sync.py codex claude --apply
-```
-
-主分支工具支持七端与共享目录的安装、升级和回滚。V0.7 及更早发布包仍使用旧工具，管理共享目录请使用主分支脚本。`sync.py` 可选目标为 `codex`、`claude`、`cursor`、`openclaw`、`hermes`、`dsh`、`zcode`、`shared`。用 `all` 选择全部八个位置。首次安装后在目标 Agent 的新会话中调用，具体加载行为取决于宿主版本和权限。同步遇到未知文件或本地改动会停止。安装位置、备份和更新方法见[使用指南](GUIDE.md)。
-
-支持原生 Skill 的宿主也可以直接使用 [product-design-mentor](product-design-mentor/SKILL.md) 整个目录。自研 Agent 可按需加载 [portable.md](portable.md)。不需要个人课程仓库或 API 密钥即可阅读技能和模板。
-
-## 在项目里试一次
-
-Codex 示例
+支持指定 Codex、Claude Code、Cursor、OpenClaw、Hermes、DeepSeek Harness 和 ZCode。安装后新开会话，确认加载的技能和版本。Codex 用 `$product-design-mentor`，Claude Code 用 `/product-design-mentor`，其他宿主可直接点名。
 
 ```text
-$product-design-mentor 只读评审新用户完成第一次操作的流程。
-请区分实际观察和推断，列出最影响完成率的风险与验证办法。不要写文件。
+$product-design-mentor 只读评审当前项目的新用户首次使用流程。
+按影响排序，给出有证据的问题、修改建议和验收步骤。不要写文件。
 ```
 
-Claude Code 示例
+[手动安装](#manual-install) · [使用指南](GUIDE.md) · [更新与回滚](UPDATE.md) · [版本记录](CHANGELOG.md)
 
-```text
-/product-design-mentor 用虚构数据为任务详情做两个独立 HTML 原型。
-比较信息密度与可读性，保留现有品牌，不修改业务源码。
-```
+<a id="highlights"></a>
+## V0.9 新增了什么
+
+主分支新增 [31 个场景](#v09)，从多端编辑一直到 AI 助手交还任务。下面四份指南可以按问题单独使用。
+
+| 用户遇到的问题 | 设计时要核对什么 |
+| --- | --- |
+| [两台设备都改了同一份草稿，重开后从哪份继续？](#draft-conflict) | [协作编辑与草稿保护](product-design-mentor/references/collaborative-editing.md) · 保留双方修改，核对另存结果和删除时的版本 |
+| [打开字号菜单后，选中的文字还在吗？](#editor-focus) | [编辑器与工作区布局](product-design-mentor/references/editor-workspace.md) · 分清选区、键盘焦点与编辑目标，安排常驻和临时面板 |
+| [构建全绿，为什么用户还在报错？](#incident-trace) | [变更审查与发布排障](product-design-mentor/references/developer-tools.md) · 从请求记录找到事发时的部署，核对分流和回滚范围 |
+| [我已在原网站提交，交还给 AI 会再提交一次吗？](#ai-takeover) | [AI 上下文与人机协作](product-design-mentor/references/ai-collaboration.md) · 核对实际来源、工具权限、人工改动和外部回执 |
+
+还可以用[设计沉淀](#design-learning)把一次项目复盘或产品观察整理成可复用的判断，写清适用条件、反例和下次怎么验证。
 
 <a id="scenarios"></a>
 ## 52 个使用场景与提示词
 
-**V0.9 快速导航**
+从任务出发选一条，替换成自己的页面和目标。页面无法访问时，可以提供有权分享的脱敏截图或设计稿，并请助手说明哪些结论还需要验证。
 
-[离线草稿](#draft-conflict) · [删除与并发修改](#stale-delete) · [迁移范围](#migration-coverage) · [恢复后能否使用](#availability) · [按版本比较](#version-metrics) · [长文引用](#long-reference)
-
-[个人与团队暂缓](#queue-scope) · [分享列表](#shared-list) · [核对看板明细](#metric-detail) · [报表导出](#report-export)
-
-[多选改色](#selection-edit) · [选区与键盘焦点](#editor-focus) · [多栏与速览](#editor-layout) · [共享原文与建议](#shared-review) · [布局锁](#layout-lock) · [跟随与返回](#follow-view)
-
-[比较范围](#change-range) · [继续评审](#resume-review) · [合并检查](#merge-checks) · [部署与分流](#deployment-traffic) · [日志定位](#log-context) · [故障追溯](#incident-trace) · [回滚反馈](#rollback-impact)
-
-[AI 资料来源](#ai-sources) · [记忆与历史](#ai-memory) · [中途改计划](#ai-plan) · [工具授权](#ai-access) · [调用反馈](#ai-tools) · [人工接管](#ai-takeover) · [共同改稿](#ai-draft) · [撤销修改](#ai-undo)
-
-**V0.8 快速导航**
-
-[部分送达](#partial) · [最小范围重试](#retry-scope) · [回执迟到](#receipt) · [依赖受阻](#blocked) · [AI 恢复边界](#auto-recovery) · [并行耗时与费用](#timeline)
-
-**V0.7 快速导航**
-
-[首页信息架构](#home-priority) · [待办聚合与提醒去重](#action-items) · [统一搜索与信息发现](#find-results) · [跨入口一致性与上下文恢复](#return-context) · [指标与统计口径](#metric-scope) · [多阶段流程可视化](#flow-states) · [AI 辅助验证与验收](#ai-evidence)
-
-安装后，在目标项目里选择一段提示词直接使用。把示例中的页面和任务换成自己的场景。页面无法访问时，可提供脱敏截图或设计稿，并请 Agent 标明未验证项。
+| 我想做什么 | 直接跳到提示词 |
+| --- | --- |
+| 01–05 评审与交付 | [页面评审](#review) · [UI 改版](#redesign) · [原型对比](#prototype) · [开发交接](#handoff) · [前端验收](#acceptance) |
+| 06–08 设计与拆解 | [新功能](#new-feature) · [产品拆解](#analysis) · [设计系统](#design-system) |
+| 09–15 信息架构 | [首页](#home-priority) · [待办去重](#action-items) · [搜索](#find-results) · [跨入口返回](#return-context) · [指标口径](#metric-scope) · [流程状态](#flow-states) · [AI 验收](#ai-evidence) |
+| 16–21 异常恢复 | [部分送达](#partial) · [重试范围](#retry-scope) · [回执迟到](#receipt) · [依赖受阻](#blocked) · [AI 恢复边界](#auto-recovery) · [并行耗时与费用](#timeline) |
+| 22–27 多端协作与核验 | [离线草稿](#draft-conflict) · [并发删除](#stale-delete) · [迁移范围](#migration-coverage) · [服务恢复](#availability) · [版本对比](#version-metrics) · [长文引用](#long-reference) |
+| 28–31 团队与报表 | [个人与团队暂缓](#queue-scope) · [分享列表](#shared-list) · [核对看板明细](#metric-detail) · [报表导出](#report-export) |
+| 32–37 编辑器与工作区 | [多选改色](#selection-edit) · [选区与焦点](#editor-focus) · [多栏布局](#editor-layout) · [共享原文](#shared-review) · [布局锁](#layout-lock) · [跟随与返回](#follow-view) |
+| 38–44 开发者工具 | [比较范围](#change-range) · [继续评审](#resume-review) · [合并检查](#merge-checks) · [部署与分流](#deployment-traffic) · [日志定位](#log-context) · [故障追溯](#incident-trace) · [回滚反馈](#rollback-impact) |
+| 45–52 AI 产品 | [资料来源](#ai-sources) · [记忆与历史](#ai-memory) · [中途改计划](#ai-plan) · [工具授权](#ai-access) · [调用反馈](#ai-tools) · [人工接管](#ai-takeover) · [共同改稿](#ai-draft) · [撤销修改](#ai-undo) |
 
 <a id="review"></a>
 ### 推荐一 · 真实页面评审
@@ -115,6 +98,7 @@ Claude Code 示例
 给出改动前后的信息顺序和局部调整建议，不修改源码。
 ```
 
+<a id="prototype"></a>
 **03 设计方案对比**　改版方向有分歧时，先用同一组内容比较不同布局。
 
 ```text
@@ -136,6 +120,7 @@ Claude Code 示例
 和待确认项。只交付文档，不实施或发送给其他人。
 ```
 
+<a id="acceptance"></a>
 **05 前端实施与验收**　开发完成后，按交接文档逐项核对实际体验。下面默认只验收。需要实施时，可在提示词前加上「允许先按已确认的交接文档修改订单详情页前端，仅限该页面，不提交或部署」。
 
 ```text
@@ -148,6 +133,7 @@ Claude Code 示例
 
 ### 更多场景
 
+<a id="new-feature"></a>
 **06 新功能交互设计**　开发前明确用户能做什么，以及操作之后会发生什么。
 
 ```text
@@ -157,6 +143,7 @@ Claude Code 示例
 只输出方案，不开发或发送邀请。
 ```
 
+<a id="analysis"></a>
 **07 优秀产品拆解**　从参考产品中提炼适合自己项目的设计方法。
 
 ```text
@@ -166,6 +153,7 @@ Claude Code 示例
 区分可见事实与交互推断。
 ```
 
+<a id="design-system"></a>
 **08 项目设计系统建设**　多个页面逐渐出现样式差异时，整理团队能复用的规范。
 
 ```text
@@ -584,6 +572,7 @@ AI 推荐了一条证据，能否据此确认整项要求？
 即时撤销入口消失了，只能从历史版本恢复。怎样帮助我保住同事的工作？
 ```
 
+<a id="review-example"></a>
 ## 完整评审示例 · 注册邮件未到达
 
 这是一个虚构案例。下列输入和示例交付可以用来了解评审流程，也可以在新会话中原样试跑。示例交付为人工编写，页面和后端行为均未实测。
@@ -669,7 +658,32 @@ AI 推荐了一条证据，能否据此确认整项要求？
 
 在新会话里提供上轮记录或可访问的路径。只有安装版时也能产出可交接的判断和题面。模型能答对与用户实际受益分开验证。普通页面评审沿用原流程，迭代、安装和发布各按授权执行。
 
+<a id="manual-install"></a>
+## 手动安装
+
+1. 从 [Releases](https://github.com/VTOAI/product-design-mentor/releases/latest) 下载 `product-design-mentor-v<版本号>.zip`，解压并进入 `mentor-v<版本号>`。如果使用 Git 克隆，请先核对仓库根目录的 `VERSION`。`sync.py` 使用当前目录里的源码版本。
+2. 选择要安装的宿主并预览路径。以下示例只处理 Codex。
+
+   ```sh
+   python3 sync.py codex
+   ```
+
+3. 预览为 `new` 且目录正确时，执行安装并复查。如果显示 `update`，先按[更新与回滚](UPDATE.md)核对已装版本和本地改动。遇到冲突时保留原文件。
+
+   ```sh
+   python3 sync.py codex --apply
+   python3 sync.py codex
+   ```
+
+`current` 表示目标文件和所选源码一致。请新开会话检查宿主能否识别并加载技能。不同宿主的路径与调用方式见[使用指南](GUIDE.md)。
+
+可将 `codex` 换成 `claude`、`cursor`、`openclaw`、`hermes`、`dsh` 或 `zcode`，也可用空格分隔多个目标。V0.8 起可用 `shared` 单独处理共享目录，`all` 会处理七端及共享目录。仅安装一端时请直接指定该端。
+
+支持原生 Skill 的宿主可以加载 [SKILL.md](product-design-mentor/SKILL.md) 所在的整个目录。自研 Agent 可使用 [portable.md](portable.md)。阅读指南和模板无需个人课程仓库或 API 密钥。
+
 ## 维护
+
+[迭代路线](ROADMAP.md) · [61 道行为回归题](tests/cases.md) · [试用反馈](PILOT.md)
 
 共享源位于 [SKILL.md](product-design-mentor/SKILL.md) 和 [references](product-design-mentor/references)。修改后运行 `python3 pack.py` 更新单文件版，并在仓库上一级生成便携包。发布前检查包内文件。个人知识库路径应留在本机配置中。
 
